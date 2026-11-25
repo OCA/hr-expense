@@ -35,7 +35,7 @@
                 <button
                     name="action_open_clearings"
                     class="oe_stat_button"
-                    icon="fa-file-text-o"
+                    icon="article"
                     type="object"
                     invisible="not advance"
                 >
@@ -44,7 +44,7 @@
                 <button
                     name="action_open_payment_return"
                     class="oe_stat_button"
-                    icon="fa-file-text-o"
+                    icon="article"
                     type="object"
                     invisible="not advance"
                 >

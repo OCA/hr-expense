@@ -374,7 +374,7 @@ ul.auto-toc {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !! source digest: sha256:ffc24f7666bc845f39accb16a52de78db9c70e9adf12670f2efad1a18300b5a7
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/hr-expense/tree/19.0/hr_expense_advance_clearing"><img alt="OCA/hr-expense" src="https://img.shields.io/badge/github-OCA%2Fhr--expense-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/hr-expense-19-0/hr-expense-19-0-hr_expense_advance_clearing"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/hr-expense&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/hr-expense/tree/20.0/hr_expense_advance_clearing"><img alt="OCA/hr-expense" src="https://img.shields.io/badge/github-OCA%2Fhr--expense-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/hr-expense-20-0/hr-expense-20-0-hr_expense_advance_clearing"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/hr-expense&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
 <p>The standard Expenses application reimburses employees after they have
 paid an expense. This module also allows companies to give employees an
 advance and clear it against their expenses later.</p>
@@ -404,52 +404,51 @@ to company.</li>
 <h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
 <p><strong>Employee advance account</strong></p>
 <ol class="arabic simple">
-<li>Using a user account with <strong>Show Full Accounting Features</strong>, open
-<strong>Products</strong> and search for <strong>Employee Advance</strong>. The module creates
-this product automatically.</li>
-<li>Open the product and go to <strong>Accounting &gt; Expense Account</strong>. Select
+<li>With <strong>Show Full Accounting Features</strong> enabled, go to <strong>Invoicing →
+Vendors → Products</strong>, remove the <strong>Purchase</strong> filter and search for
+<strong>Employee Advance</strong>. The module creates this product automatically.
+It does not show in <strong>Expenses → Configuration → Expense Products</strong>.</li>
+<li>Open the product and go to <strong>Accounting → Expense Account</strong>. Select
 the account your company uses for employee advances.</li>
 <li>Check that the account is of type <strong>Current Assets</strong> and has <strong>Allow
 Reconciliation</strong> enabled. If you need to create the account, use
 these settings.</li>
 </ol>
 <p>The advance account tracks the amount the employee still needs to
-account for or return. When posting the clearing expense, Odoo uses the
-account shown on the expense. If that field is empty, Odoo uses the
+account for or return. When approving the clearing expense, Odoo uses
+the account shown on the expense. If that field is empty, Odoo uses the
 expense account of the product (or its category), then the default
 expense account of the company.</p>
 <p><strong>Clearing journal</strong></p>
 <ol class="arabic simple">
-<li>Go to <strong>Settings &gt; Expenses &gt; Accounting</strong>.</li>
+<li>Go to <strong>Settings → Expenses → Accounting</strong>.</li>
 <li>Set <strong>Default Clearing Journal</strong> to a journal of type
 <strong>Miscellaneous</strong>.</li>
 </ol>
-<p>Odoo proposes this journal when you post an expense against an advance.
-You can select another <strong>Miscellaneous</strong> journal in the <strong>Post
-Expenses</strong> wizard. If no default is configured, the first journal you
-select there becomes the default. The initial advance is posted in a
-<strong>Purchase</strong> journal.</p>
+<p>Approving an expense that clears an advance posts its journal entry in
+this journal. Each company has its own setting. The advance itself is
+posted like any other employee expense, in the <strong>Employee Expense
+Journal</strong>.</p>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
+<p>Configure the <strong>Employee Advance</strong> product and the <strong>Default Clearing
+Journal</strong> before using this module.</p>
 <p><strong>Create and pay an employee advance</strong></p>
 <ol class="arabic simple">
-<li>Go to <strong>Expenses &gt; My Expenses &gt; My Advances</strong> and click <strong>New</strong>.</li>
-<li>Check the employee, enter the advance amount and leave <strong>Paid By</strong>
-set to <strong>Employee (to reimburse)</strong>. If you already know the expense
-category the employee will use, select it in <strong>Clearing Product</strong>.
-Odoo will fill in that category when you create the clearing expense.</li>
-<li>Submit the advance for approval. Once approved, click <strong>Post Journal
-Entries</strong>, select a journal of type <strong>Purchase</strong> and confirm.</li>
-<li>Odoo opens the receipt and the advance is now <strong>Posted</strong>. On the
-receipt, <strong>Amount Due</strong> shows how much the company owes the employee.
-Click <strong>Pay</strong> and register the payment in the bank or cash journal
-used to pay the employee.</li>
-<li>Return to <strong>My Advances</strong> and check that the advance is <strong>Paid</strong>. If
-it shows <strong>In Payment</strong> (when the Accounting app is installed),
-reconcile the payment with the bank transaction first. <strong>Clear
-Advance</strong> and <strong>Return Advance</strong> are only available once the advance
-is <strong>Paid</strong>.</li>
+<li>Go to <strong>Expenses → My Expenses → My Advances</strong> and click <strong>New</strong>.</li>
+<li>Check the employee, enter the advance amount and leave <strong>Paid by</strong>
+set to <strong>Employee</strong>. If you already know the expense category the
+employee will use, select it in <strong>Clearing Product</strong>. Odoo will fill
+in that category when you create the clearing expense.</li>
+<li>Submit the advance and approve it. Approving creates a draft receipt
+for the employee.</li>
+<li>Click the <strong>Journal Entry</strong> smart button and <strong>Confirm</strong> the receipt.
+Its <strong>Amount Due</strong> shows how much the company owes the employee.</li>
+<li>Click <strong>Pay</strong> and register the payment in the bank or cash journal
+used to pay the employee. If the receipt remains <strong>In Payment</strong>,
+reconcile the payment with the bank transaction. Return to <strong>My
+Advances</strong> and check that the advance is <strong>Paid</strong>.</li>
 </ol>
 <p>For example, after the company pays a 100 EUR advance, <strong>Remaining to
 Clear</strong> on the advance still shows 100 EUR. The employee has received
@@ -458,25 +457,23 @@ amount.</p>
 <p><strong>Clear a paid advance</strong></p>
 <p>You can create the clearing expense from either menu:</p>
 <ul class="simple">
-<li><strong>From My Advances:</strong> Open a <strong>Paid</strong> advance with a positive
+<li><strong>From My Advances:</strong> open a <strong>Paid</strong> advance with a positive
 <strong>Remaining to Clear</strong> balance and click <strong>Clear Advance</strong>. Odoo opens
 a new expense with the employee and the advance already selected. If
 you set a <strong>Clearing Product</strong> on the advance, Odoo also fills in the
 expense category.</li>
-<li><strong>From My Clearings:</strong> Go to <strong>Expenses &gt; My Expenses &gt; My Clearings</strong>
+<li><strong>From My Clearings:</strong> go to <strong>Expenses → My Expenses → My Clearings</strong>
 and click <strong>New</strong>. Select the employee, then select their advance in
-the <strong>Clear Advance</strong> field.</li>
+<strong>Clear Advance</strong>.</li>
 </ul>
 <p>Once the expense is open:</p>
 <ol class="arabic simple">
 <li>Check the expense category and enter the full amount the employee
 spent. For example, if the employee received 100 EUR and spent 130
 EUR, enter <strong>130 EUR</strong>.</li>
-<li>Submit the expense for approval. Once approved, click <strong>Post Journal
-Entries</strong>.</li>
-<li>In the <strong>Post Expenses</strong> wizard, confirm the proposed
-<strong>Miscellaneous</strong> journal or select another journal of that type.
-Post regular expenses and advance clearings separately.</li>
+<li>Submit the expense and approve it. Approving posts the clearing entry
+in the <strong>Default Clearing Journal</strong> and reconciles it with the
+advance: there is no receipt to confirm.</li>
 <li>Check the clearing expense to see whether the employee is owed a
 payment. Open the original advance to check <strong>Remaining to Clear</strong>.</li>
 </ol>
@@ -489,7 +486,7 @@ payment. Open the original advance to check <strong>Remaining to Clear</strong>.
 </colgroup>
 <thead valign="bottom">
 <tr><th class="head">Expense amount</th>
-<th class="head">Result after posting</th>
+<th class="head">Result after approval</th>
 <th class="head">Next step</th>
 </tr>
 </thead>
@@ -520,21 +517,24 @@ then shows <strong>Paid</strong>.</td>
 Clear</strong> on the advance
 is 30 EUR.</td>
 <td>When the employee
-returns the 30 EUR, open
-the original advance and
-click <strong>Return
+returns the 30 EUR,
+record it with <strong>Return
 Advance</strong>.</td>
 </tr>
 </tbody>
 </table>
+<p>If the employee paid a vendor bill with the advance, enable <strong>A bill is
+sent separately</strong> on the clearing and select the vendor. The clearing
+then moves the vendor’s debt to the advance instead of booking the
+expense, and the bill is matched with it when it is registered.</p>
 <p><strong>Record money returned by the employee</strong></p>
 <ol class="arabic simple">
 <li>When the employee returns unused funds, go to <strong>My Advances</strong> and
 open the original advance. It must be <strong>Paid</strong> and have a positive
 <strong>Remaining to Clear</strong> balance.</li>
-<li>Click <strong>Return Advance</strong>. This button is only available to users with
-<strong>Show Full Accounting Features</strong>. In the payment wizard, select the
-bank or cash journal where the company received the money.</li>
+<li>Click <strong>Return Advance</strong>. This button needs accounting rights. In the
+payment wizard, select the bank or cash journal where the company
+received the money.</li>
 <li>Enter the amount received and click <strong>Create Payment</strong>. The amount
 cannot exceed <strong>Remaining to Clear</strong>.</li>
 <li>On the advance, click the <strong>Return</strong> smart button to view the
@@ -547,7 +547,7 @@ amount, <strong>Remaining to Clear</strong> is zero.</li>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/hr-expense/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-<a class="reference external" href="https://github.com/OCA/hr-expense/issues/new?body=module:%20hr_expense_advance_clearing%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<a class="reference external" href="https://github.com/OCA/hr-expense/issues/new?body=module:%20hr_expense_advance_clearing%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
@@ -577,7 +577,7 @@ mission is to support the collaborative development of Odoo features and
 promote its widespread use.</p>
 <p>Current <a class="reference external" href="https://odoo-community.org/page/maintainer-role">maintainers</a>:</p>
 <p><a class="reference external image-reference" href="https://github.com/kittiu"><img alt="kittiu" src="https://github.com/kittiu.png?size=40px" /></a> <a class="reference external image-reference" href="https://github.com/Saran440"><img alt="Saran440" src="https://github.com/Saran440.png?size=40px" /></a></p>
-<p>This module is part of the <a class="reference external" href="https://github.com/OCA/hr-expense/tree/19.0/hr_expense_advance_clearing">OCA/hr-expense</a> project on GitHub.</p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/hr-expense/tree/20.0/hr_expense_advance_clearing">OCA/hr-expense</a> project on GitHub.</p>
 <p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
 </div>
 </div>

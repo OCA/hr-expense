@@ -9,7 +9,7 @@
                 <button
                     name="action_open_advance_clearing"
                     type="object"
-                    icon="fa-bars"
+                    icon="menu"
                     invisible="advance_count == 0"
                 >
                     <field name="advance_count" string="Advance" widget="statinfo" />
