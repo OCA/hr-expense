@@ -1,22 +1,25 @@
-This module creates the "Employee Advance" product automatically. Configure
-its Expense Account with the employee advance account:
+**Employee advance account**
 
-- Open Products and search for "Employee Advance".
-- On the Accounting tab, select the employee advance account.
+1. Using a user account with **Show Full Accounting Features**, open
+   **Products** and search for **Employee Advance**. The module creates this
+   product automatically.
+2. Open the product and go to **Accounting > Expense Account**. Select the
+   account your company uses for employee advances.
+3. Check that the account is of type **Current Assets** and has **Allow
+   Reconciliation** enabled. If you need to create the account, use these
+   settings.
 
-Note:
+The advance account tracks the amount the employee still needs to account for
+or return. When posting the clearing expense, Odoo uses the account shown on
+the expense. If that field is empty, Odoo uses the expense account of the
+product (or its category), then the default expense account of the company.
 
-- You need "Show Full Accounting Features" to access the accounting fields.
-- If the Employee Advance account does not exist, create it with type Current
-  Asset and enable Allow Reconciliation.
+**Clearing journal**
 
-**Clearing Journal**
+1. Go to **Settings > Expenses > Accounting**.
+2. Set **Default Clearing Journal** to a journal of type **Miscellaneous**.
 
-Clearing expenses are posted as miscellaneous journal entries. Configure the
-default journal as follows:
-
-1. Go to Settings \> Expenses \> Accounting.
-2. Set Default Clearing Journal to a Miscellaneous journal.
-
-The journal defaults from this setting and can be changed in the Post Expenses
-wizard for each posting.
+Odoo proposes this journal when you post an expense against an advance. You
+can select another **Miscellaneous** journal in the **Post Expenses** wizard.
+If no default is configured, the first journal you select there becomes the
+default. The initial advance is posted in a **Purchase** journal.
