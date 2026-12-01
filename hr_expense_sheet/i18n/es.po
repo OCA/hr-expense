@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-08-13 09:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -87,11 +88,6 @@ msgid "Activity Type Icon"
 msgstr "Icono de tipo de actividad"
 
 #. module: hr_expense_sheet
-#: model:ir.actions.act_window,name:hr_expense_sheet.action_hr_expense_sheet_all_all
-msgid "All Expense Reports"
-msgstr "Todos los informes de gastos"
-
-#. module: hr_expense_sheet
 #: model:ir.actions.act_window,name:hr_expense_sheet.action_hr_expense_sheet_all
 msgid "All Reports"
 msgstr "Todos los informes"
@@ -128,6 +124,8 @@ msgid "Approval State"
 msgstr "Estado de aprobación "
 
 #. module: hr_expense_sheet
+#. odoo-javascript
+#: code:addons/hr_expense_sheet/static/src/views/list.xml:0
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
 msgid "Approve"
 msgstr "Aprobar"
@@ -148,11 +146,6 @@ msgstr "Archivo adjunto"
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__message_attachment_count
 msgid "Attachment Count"
 msgstr "Número de archivos adjuntos"
-
-#. module: hr_expense_sheet
-#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.report_expense_sheet_img
-msgid "Attachment Name"
-msgstr "Nombre del archivo adjunto"
 
 #. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__attachment_ids
@@ -196,13 +189,6 @@ msgstr "Compañía"
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_view_form
 msgid "Create Report"
 msgstr "Crear informe"
-
-#. module: hr_expense_sheet
-#: model_terms:ir.actions.act_window,help:hr_expense_sheet.action_hr_expense_account
-#: model_terms:ir.actions.act_window,help:hr_expense_sheet.action_hr_expense_sheet_all_all
-msgid "Create a new expense report"
-msgstr "Crear nuevo informe de gastos"
-
 
 #. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__create_uid
@@ -265,16 +251,11 @@ msgid "Draft"
 msgstr "Borrador"
 
 #. module: hr_expense_sheet
+#: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense__employee_id
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__employee_id
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_sheet_view_search
 msgid "Employee"
 msgstr "Empleado"
-
-
-#. module: hr_expense_sheet
-#: model:ir.actions.act_window,name:hr_expense_sheet.action_hr_expense_account
-msgid "Employee Expenses"
-msgstr "Gastos del empleado"
 
 #. module: hr_expense_sheet
 #: model:ir.model,name:hr_expense_sheet.model_hr_expense
@@ -318,17 +299,11 @@ msgid "Expense Report Date"
 msgstr "Fecha del informe de gastos"
 
 #. module: hr_expense_sheet
-#: model:ir.actions.report,name:hr_expense_sheet.action_report_expense_sheet_img
-msgid "Expense Report Image"
-msgstr "Imagen del informe de gastos"
-
-#. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__name
 msgid "Expense Report Summary"
 msgstr "Resumen del informe de gastos"
 
 #. module: hr_expense_sheet
-#: model:ir.ui.menu,name:hr_expense_sheet.menu_hr_expense_report
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_department_view_kanban
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_tree
@@ -351,6 +326,11 @@ msgstr "Informes de gastos a aprobar"
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_account_payment__expense_sheet_id
 msgid "Expense Sheet"
 msgstr "Hoja de gastos"
+
+#. module: hr_expense_sheet
+#: model:ir.ui.menu,name:hr_expense_sheet.menu_hr_expense_report
+msgid "Expense Sheets to process"
+msgstr ""
 
 #. module: hr_expense_sheet
 #: model:mail.message.subtype,description:hr_expense_sheet.mt_expense_approved
@@ -381,6 +361,8 @@ msgstr ""
 "evento en específico."
 
 #. module: hr_expense_sheet
+#. odoo-python
+#: code:addons/hr_expense_sheet/models/hr_expense_sheet.py:0
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_department_view_kanban
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_sheet_view_activity
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
@@ -488,12 +470,12 @@ msgstr "Si está marcada, hay nuevos mensajes que requieren su atención."
 
 #. module: hr_expense_sheet
 #: model:ir.model.fields,help:hr_expense_sheet.field_hr_expense_sheet__message_has_error
-#: model:ir.model.fields,help:hr_expense_sheet.field_hr_expense_sheet__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si está marcada, algunos mensajes tienen error de envío."
 
 #. module: hr_expense_sheet
 #: model:ir.model.fields.selection,name:hr_expense_sheet.selection__hr_expense_sheet__state__in_payment
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
 msgid "In Payment"
 msgstr "En proceso de pago"
 
@@ -564,7 +546,6 @@ msgstr "Archivo adjunto principal"
 msgid "Manager"
 msgstr "Gerente"
 
-
 #. module: hr_expense_sheet
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.report_expense_sheet
 msgid "Marc Demo"
@@ -601,7 +582,6 @@ msgstr "Mis informes"
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_sheet_view_search
 msgid "My Team"
 msgstr "Mi equipo"
-
 
 #. module: hr_expense_sheet
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.report_expense_sheet
@@ -686,8 +666,6 @@ msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de envío"
 
 #. module: hr_expense_sheet
-#: model_terms:ir.actions.act_window,help:hr_expense_sheet.action_hr_expense_account
-#: model_terms:ir.actions.act_window,help:hr_expense_sheet.action_hr_expense_sheet_all_all
 #: model_terms:ir.actions.act_window,help:hr_expense_sheet.action_hr_expense_sheet_my_all
 msgid ""
 "Once you have created your expense, submitted it to your manager who will "
@@ -697,6 +675,7 @@ msgstr "Cuando haya creado su gasto, envíelo a su gerente para que lo valide."
 #. module: hr_expense_sheet
 #: model:ir.model.fields.selection,name:hr_expense_sheet.selection__hr_expense_sheet__state__paid
 #: model:mail.message.subtype,name:hr_expense_sheet.mt_expense_paid
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
 msgid "Paid"
 msgstr "Pagado"
 
@@ -706,9 +685,24 @@ msgid "Paid By"
 msgstr "Pagado por"
 
 #. module: hr_expense_sheet
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
+msgid "Partial"
+msgstr ""
+
+#. module: hr_expense_sheet
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
+msgid "Pay"
+msgstr ""
+
+#. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__payment_method_line_id
 msgid "Payment Method"
 msgstr "Método de pago"
+
+#. module: hr_expense_sheet
+#: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__payment_state
+msgid "Payment Status"
+msgstr ""
 
 #. module: hr_expense_sheet
 #: model:ir.model,name:hr_expense_sheet.model_account_payment
@@ -735,13 +729,18 @@ msgstr "Cantidad"
 msgid "Refuse"
 msgstr "Rechazar"
 
-
 #. module: hr_expense_sheet
 #: model:ir.model.fields.selection,name:hr_expense_sheet.selection__hr_expense_sheet__approval_state__refused
 #: model:ir.model.fields.selection,name:hr_expense_sheet.selection__hr_expense_sheet__state__refused
 #: model:mail.message.subtype,name:hr_expense_sheet.mt_expense_refused
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_view_search
 msgid "Refused"
 msgstr "Rechazado"
+
+#. module: hr_expense_sheet
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_view_search
+msgid "Refused Expenses"
+msgstr ""
 
 #. module: hr_expense_sheet
 #: model:ir.model,name:hr_expense_sheet.model_ir_actions_report
@@ -764,14 +763,14 @@ msgid "Responsible User"
 msgstr "Usuario responsable"
 
 #. module: hr_expense_sheet
-#: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__message_has_sms_error
-msgid "SMS Delivery error"
-msgstr "Error de envío del SMS"
-
-#. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__selectable_payment_method_line_ids
 msgid "Selectable Payment Method Line"
 msgstr "Línea de método de pago seleccionable "
+
+#. module: hr_expense_sheet
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_view_search
+msgid "Sheet"
+msgstr ""
 
 #. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_account_bank_statement_line__show_commercial_partner_warning
@@ -811,6 +810,12 @@ msgstr ""
 "Planificada: actividades futuras."
 
 #. module: hr_expense_sheet
+#. odoo-javascript
+#: code:addons/hr_expense_sheet/static/src/views/list.xml:0
+msgid "Submit"
+msgstr ""
+
+#. module: hr_expense_sheet
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
 msgid "Submit to Manager"
 msgstr "Enviar al gerente"
@@ -831,7 +836,6 @@ msgstr "Subtotal"
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
 msgid "Subtotal In Currency"
 msgstr "Subtotal en moneda"
-
 
 #. module: hr_expense_sheet
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.report_expense_sheet
@@ -873,8 +877,8 @@ msgstr "Impuestos"
 #. odoo-python
 #: code:addons/hr_expense_sheet/models/ir_actions_report.py:0
 msgid ""
-"The attachment (%(attachment_name)s) has not been added to the report due to"
-" the following error: '%(error)s'"
+"The attachment (%(attachment_name)s) has not been added to the report due to "
+"the following error: '%(error)s'"
 msgstr ""
 "El archivo adjunto (%(attachment_name)s) no se ha añadido al informe debido "
 "al siguiente error: «%(error)s »"
@@ -898,6 +902,11 @@ msgid ""
 msgstr ""
 "Este informe de gastos está vacío. No puede enviar ni aprobar informes de "
 "gastos vacíos."
+
+#. module: hr_expense_sheet
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_view_search
+msgid "To Report"
+msgstr ""
 
 #. module: hr_expense_sheet
 #: model:ir.model.fields.selection,name:hr_expense_sheet.selection__hr_expense_sheet__state__draft
@@ -998,8 +1007,8 @@ msgstr "No puede eliminar un gasto registrado o pagado."
 #. odoo-python
 #: code:addons/hr_expense_sheet/models/account_move.py:0
 msgid ""
-"You cannot delete only some entries linked to an expense report. All entries"
-" must be deleted at the same time."
+"You cannot delete only some entries linked to an expense report. All entries "
+"must be deleted at the same time."
 msgstr ""
 "No puede eliminar solo algunos asientos vinculados a un informe de gastos. "
 "Todos los asientos se deben eliminar al mismo tiempo.  "
@@ -1059,3 +1068,21 @@ msgstr "No tiene gastos a informar"
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
 msgid "e.g. Trip to NY"
 msgstr "p. ej. Viaje a Nueva York"
+
+#~ msgid "All Expense Reports"
+#~ msgstr "Todos los informes de gastos"
+
+#~ msgid "Attachment Name"
+#~ msgstr "Nombre del archivo adjunto"
+
+#~ msgid "Create a new expense report"
+#~ msgstr "Crear nuevo informe de gastos"
+
+#~ msgid "Employee Expenses"
+#~ msgstr "Gastos del empleado"
+
+#~ msgid "Expense Report Image"
+#~ msgstr "Imagen del informe de gastos"
+
+#~ msgid "SMS Delivery error"
+#~ msgstr "Error de envío del SMS"

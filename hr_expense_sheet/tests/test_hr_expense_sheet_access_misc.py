@@ -7,6 +7,7 @@ from freezegun import freeze_time
 
 from odoo import Command, fields
 from odoo.exceptions import UserError
+from odoo.tests import Form
 from odoo.tools import mute_logger
 from odoo.tools.misc import format_date
 
@@ -895,6 +896,29 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
         expense_sheet.action_post()
         # Validate the acction_date value after subitting and approving
         self.assertTrue(expense_sheet.accounting_date, date(2024, 5, 30))
+        # Register payment for all expenses in the report.
+        action = expense_sheet.action_register_payment()
+        register_form = Form(
+            self.env[action["res_model"]].with_context(**action["context"])
+        )
+        register_form.journal_id = self.company_data["default_journal_bank"]
+        payment_wizard = register_form.save()
+        self.assertEqual(
+            payment_wizard.line_ids.move_id, expense_sheet.account_move_ids
+        )
+        self.assertEqual(payment_wizard.amount, 440)
+        payment_wizard.action_create_payments()
+        self.assertRecordValues(
+            expense_sheet,
+            [{"amount_residual": 0, "payment_state": "paid", "state": "paid"}],
+        )
+        self.assertRecordValues(
+            expense_sheet.expense_line_ids,
+            [
+                {"amount_residual": 0, "state": "paid"},
+                {"amount_residual": 0, "state": "paid"},
+            ],
+        )
 
     def test_expense_sheet_activity_manager(self):
         """The approval activity should be assigned to the report manager."""

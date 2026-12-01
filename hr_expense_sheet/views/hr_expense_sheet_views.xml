@@ -108,6 +108,14 @@
                         groups="account.group_account_invoice"
                     />
                     <button
+                        name="action_register_payment"
+                        string="Pay"
+                        type="object"
+                        class="oe_highlight"
+                        groups="account.group_account_invoice"
+                        invisible="payment_mode != 'own_account' or amount_residual &lt;= 0 or payment_state not in ('not_paid', 'partial')"
+                    />
+                    <button
                         name="action_refuse"
                         string="Refuse"
                         invisible="state not in ('submitted', 'approved')"

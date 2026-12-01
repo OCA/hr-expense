@@ -692,6 +692,11 @@ msgid "Partial"
 msgstr "Parziale"
 
 #. module: hr_expense_sheet
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
+msgid "Pay"
+msgstr ""
+
+#. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__payment_method_line_id
 msgid "Payment Method"
 msgstr "Metodo di pagamento"
@@ -872,8 +877,8 @@ msgstr "Imposte"
 #. odoo-python
 #: code:addons/hr_expense_sheet/models/ir_actions_report.py:0
 msgid ""
-"The attachment (%(attachment_name)s) has not been added to the report due to"
-" the following error: '%(error)s'"
+"The attachment (%(attachment_name)s) has not been added to the report due to "
+"the following error: '%(error)s'"
 msgstr ""
 "L'allegato (%(attachment_name)s) non è stato aggiunto al rendiconto a causa "
 "del seguente errore: '%(error)s'"
@@ -1003,8 +1008,8 @@ msgstr "Impossibile eliminare una spesa confermata o pagata."
 #. odoo-python
 #: code:addons/hr_expense_sheet/models/account_move.py:0
 msgid ""
-"You cannot delete only some entries linked to an expense report. All entries"
-" must be deleted at the same time."
+"You cannot delete only some entries linked to an expense report. All entries "
+"must be deleted at the same time."
 msgstr ""
 "Non è possibile eliminare solo alcune registrazioni collegate ad un "
 "rendiconto delle spese. Tutte le voci devono essere eliminate nello stesso "
