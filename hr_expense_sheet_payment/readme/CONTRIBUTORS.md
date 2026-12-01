@@ -1,3 +1,6 @@
+- [Tecnativa](https://www.tecnativa.com):
+  - Ernesto Tejeda
+  - Pilar Vargas
 - Saran Lim. \<<saranl@ecosoft.co.th>\>
 - Manuel Regidor \<<manuel.regidor@sygel.es>\>
 -  `APSL <https://apsl.tech>`__:

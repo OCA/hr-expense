@@ -7,46 +7,47 @@ from odoo.tests import Form, tagged
 
 from odoo.addons.hr_expense.tests.common import TestExpenseCommon
 
-from ..hooks import post_init_hook
-
 
 @tagged("-at_install", "post_install")
 class TestHrExpensePayment(TestExpenseCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # Create expense + sheet + approve
-        cls.expense = cls.create_expense(cls)
+        cls.expense = cls.create_expenses(
+            {
+                "payment_mode": "own_account",
+                "total_amount_currency": 10.0,
+            }
+        )
+        cls.expense |= cls.create_expenses(
+            {
+                "payment_mode": "own_account",
+                "total_amount_currency": 20.0,
+            }
+        )
         res = cls.expense.action_submit_expenses()
         cls.expense_sheet = cls.env[res["res_model"]].browse(res["res_id"])
-        cls.expense_sheet.action_submit_sheet()
-        cls.expense_sheet.action_approve_expense_sheets()
+        cls.expense_sheet.action_submit()
+        cls.expense_sheet.action_approve()
+        cls.expense_sheet.action_post()
 
     def _get_payment_wizard(self):
         res = self.expense_sheet.action_register_payment()
         register_form = Form(self.env[res["res_model"]].with_context(**res["context"]))
         register_form.journal_id = self.company_data["default_journal_bank"]
-        register_form.amount = self.expense_sheet.total_amount
         return register_form.save()
 
-    def test_post_init_hook(self):
-        self.expense_sheet.action_sheet_move_post()
+    def test_register_payment(self):
         payment_wizard = self._get_payment_wizard()
+        self.assertEqual(
+            payment_wizard.line_ids.move_id,
+            self.expense_sheet.account_move_ids,
+        )
+        self.assertEqual(payment_wizard.amount, 30)
         payment_wizard.action_create_payments()
-        payment = self.expense_sheet.payment_ids
-        self.assertEqual(len(payment), 1)
-        self.assertEqual(len(payment.expense_sheet_ids), 1)
-        payment.expense_sheet_ids = False
-        # Recompute many2one
-        payment = self.expense_sheet.payment_ids
-        self.assertFalse(payment)
-        self.assertFalse(payment.expense_sheet_ids)
-        post_init_hook(self.env)
-        self.assertEqual(len(self.expense_sheet.payment_ids), 1)
-
-    def test_get_payment_vals(self):
-        self.expense_sheet.action_sheet_move_post()
-        payment_wizard = self._get_payment_wizard()
-        self.assertFalse(self.expense_sheet.payment_ids)
-        payment_wizard.action_create_payments()
-        self.assertEqual(len(self.expense_sheet.payment_ids), 1)
+        self.assertEqual(self.expense_sheet.amount_residual, 0)
+        self.assertEqual(self.expense_sheet.payment_state, "paid")
+        self.assertEqual(self.expense_sheet.state, "paid")
+        for expense in self.expense:
+            self.assertEqual(expense.amount_residual, 0)
+            self.assertEqual(expense.state, "paid")

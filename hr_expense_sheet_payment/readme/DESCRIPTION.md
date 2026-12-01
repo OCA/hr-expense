@@ -1,2 +1,2 @@
-This module allow payment link to expense. After you register payment on
-expense sheet, it will link between expense sheet and payment.
+This module adds a Pay button to expense reports, allowing employee
+reimbursements to be registered through the standard payment wizard.
