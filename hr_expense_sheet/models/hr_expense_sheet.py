@@ -789,6 +789,9 @@ class HrExpenseSheet(models.Model):
             sheet.accounting_date = sheet._geet_default_accounting_date()
         sheets._do_create_moves()
 
+    def action_register_payment(self):
+        return self.expense_line_ids.action_pay()
+
     def action_reset(self):
         self.expense_line_ids.action_reset()
         self._do_reset_approval()
