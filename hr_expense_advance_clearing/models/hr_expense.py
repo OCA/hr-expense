@@ -473,19 +473,24 @@ class HrExpense(models.Model):
         return max(self.total_amount - self.advance_id.clearing_residual, 0.0)
 
     def action_pay(self):
-        self.ensure_one()
         if not self.advance_id:
             return super().action_pay()
-
-        payable_lines = self._get_advance_clearing_payable_lines()
+        payable_lines = self.env["account.move.line"]
+        for expense in self:
+            if not expense.advance_id:
+                payable_lines |= expense.account_move_id.line_ids
+                continue
+            payable_lines |= expense._get_advance_clearing_payable_lines()
         if not payable_lines:
             raise ValidationError(
                 self.env._("There is no remaining amount to pay for this clearing.")
             )
-
+        partner_banks = self.account_move_id.partner_bank_id
         return payable_lines.action_register_payment(
             ctx={
-                "default_partner_bank_id": self.account_move_id.partner_bank_id.id,
+                "default_partner_bank_id": (
+                    partner_banks.id if len(partner_banks) <= 1 else None
+                ),
             }
         )
 
