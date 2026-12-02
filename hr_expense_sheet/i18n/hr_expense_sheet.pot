@@ -678,6 +678,11 @@ msgid "Partial"
 msgstr ""
 
 #. module: hr_expense_sheet
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet.view_hr_expense_sheet_form
+msgid "Pay"
+msgstr ""
+
+#. module: hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_sheet.field_hr_expense_sheet__payment_method_line_id
 msgid "Payment Method"
 msgstr ""
