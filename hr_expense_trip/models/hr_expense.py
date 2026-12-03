@@ -92,7 +92,7 @@ class HrExpense(models.Model):
     def _prepare_receipts_vals(self):
         return_vals = []
         for (trip_id), expenses_sudo in (
-            self.sudo().grouped(lambda x: (x.trip_id)).items()
+            self.sudo().grouped(lambda x: x.trip_id).items()
         ):
             for val in super(HrExpense, expenses_sudo)._prepare_receipts_vals():
                 if not trip_id:

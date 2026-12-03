@@ -345,8 +345,9 @@ class HrTrip(models.Model):
 
         if "employee_id" in vals:
             blocked_trips = self.filtered(
-                lambda trip: trip.expense_ids
-                and trip.employee_id.id != vals["employee_id"]
+                lambda trip: (
+                    trip.expense_ids and trip.employee_id.id != vals["employee_id"]
+                )
             )
             if blocked_trips:
                 raise ValidationError(
