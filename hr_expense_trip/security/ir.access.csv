@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+hr_trip_rule_employee_own,Employee Own Trips,hr.trip,base.group_user,cru,"[('employee_id.user_id', '=', user.id)]"
+hr_trip_rule_manager_responsible,Manager Responsible Trips,hr.trip,hr_expense.group_hr_expense_team_approver,cru,"['|', ('employee_id.expense_manager_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]"
+hr_trip_rule_admin_all,Administrator All Trips,hr.trip,hr_expense.group_hr_expense_manager,crud,

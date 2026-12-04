@@ -374,7 +374,7 @@ ul.auto-toc {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !! source digest: sha256:f195193fd0ce2e11ce399b4380d027a4b59641437cf9a72e03a084a23bdff333
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/lgpl-3.0-standalone.html"><img alt="License: LGPL-3" src="https://img.shields.io/badge/license-LGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/hr-expense/tree/19.0/hr_expense_trip"><img alt="OCA/hr-expense" src="https://img.shields.io/badge/github-OCA%2Fhr--expense-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/hr-expense-19-0/hr-expense-19-0-hr_expense_trip"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/hr-expense&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/lgpl-3.0-standalone.html"><img alt="License: LGPL-3" src="https://img.shields.io/badge/license-LGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/hr-expense/tree/20.0/hr_expense_trip"><img alt="OCA/hr-expense" src="https://img.shields.io/badge/github-OCA%2Fhr--expense-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/hr-expense-20-0/hr-expense-20-0-hr_expense_trip"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/hr-expense&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
 <p>This module introduces <strong>Trips</strong> in Expenses so employees can group
 related expense lines under a single business trip.</p>
 <p>Key features:</p>
@@ -388,8 +388,8 @@ for existing and newly created companies.</li>
 <li>Role-based access for employees, approvers, and administrators.</li>
 <li>Dedicated “Trip to Process” workspace for managers/approvers.</li>
 <li>Generate and attach a trip PDF report when the trip is marked done.</li>
-<li>Automatic bill creation from approved expenses with trip PDF
-attachment.</li>
+<li>Journal entries created per trip from the approved expenses, with the
+trip PDF attached.</li>
 </ul>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
@@ -397,7 +397,7 @@ attachment.</li>
 <li><a class="reference internal" href="#usage" id="toc-entry-1">Usage</a><ul>
 <li><a class="reference internal" href="#role-behavior" id="toc-entry-2">Role behavior</a></li>
 <li><a class="reference internal" href="#manager-processing-menu" id="toc-entry-3">Manager processing menu</a></li>
-<li><a class="reference internal" href="#create-bill-feature" id="toc-entry-4">Create Bill feature</a></li>
+<li><a class="reference internal" href="#create-journal-entry-feature" id="toc-entry-4">Create Journal Entry feature</a></li>
 <li><a class="reference internal" href="#configuration" id="toc-entry-5">Configuration</a></li>
 </ul>
 </li>
@@ -434,10 +434,10 @@ review or edit that expense.</li>
 trip and attach the generated trip report in chatter. If you click
 <em>Add More Receipts</em> and mark the trip as done again, the report is
 updated.</li>
-<li>To create bills from approved expenses, click <em>Create Bill</em> (visible
-only when trip is in state done all expenses are in approved state).
-This will post all expenses and attach the trip PDF to each resulting
-bill.</li>
+<li>To create the journal entries of the approved expenses, click <em>Create
+Journal Entry</em> (visible only when the trip is done and all its
+expenses are approved). This creates the entries and attaches the
+trip PDF to each of them.</li>
 <li>Once all journal entries of the trip are paid, the trip moves to
 <em>Paid</em>. If a payment is removed again and a journal entry is no
 longer paid, the trip returns to <em>Done</em>.</li>
@@ -466,19 +466,21 @@ reopen the trip.</li>
 <p>Managers can open <em>Expenses &gt; Trip to Process</em> to review requested trips
 where they are responsible as manager.</p>
 </div>
-<div class="section" id="create-bill-feature">
-<h3><a class="toc-backref" href="#toc-entry-4">Create Bill feature</a></h3>
-<p>The <em>Create Bill</em> button is automatically displayed when all expenses
-linked to the trip are in approved state and the trip is in state done.
-Clicking this button will:</p>
+<div class="section" id="create-journal-entry-feature">
+<h3><a class="toc-backref" href="#toc-entry-4">Create Journal Entry feature</a></h3>
+<p>Approving an expense that is linked to a trip creates no journal entry,
+unlike other expenses. The trip creates them all together instead: the
+<em>Create Journal Entry</em> button is displayed when all expenses linked to
+the trip are approved and the trip is in state done. Clicking this
+button will:</p>
 <ol class="arabic simple">
-<li>Post all approved expenses and create bills.</li>
-<li>Automatically attach the trip PDF report to each created bill in the
-chatter.</li>
-<li>Navigate to the created bill(s) for review.</li>
+<li>Create one draft receipt for the expenses paid by the employee, with
+the trip as reference, and the entries of the expenses paid by the
+company.</li>
+<li>Attach the trip PDF report and the trip and expense attachments to
+each of them.</li>
 </ol>
-<p>This streamlines the billing process by ensuring the trip documentation
-is automatically associated with the financial records.</p>
+<p>The accountant then posts the draft entries as usual.</p>
 </div>
 <div class="section" id="configuration">
 <h3><a class="toc-backref" href="#toc-entry-5">Configuration</a></h3>
@@ -491,7 +493,7 @@ is automatically associated with the financial records.</p>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/hr-expense/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-<a class="reference external" href="https://github.com/OCA/hr-expense/issues/new?body=module:%20hr_expense_trip%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<a class="reference external" href="https://github.com/OCA/hr-expense/issues/new?body=module:%20hr_expense_trip%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
@@ -516,7 +518,7 @@ mission is to support the collaborative development of Odoo features and
 promote its widespread use.</p>
 <p>Current <a class="reference external" href="https://odoo-community.org/page/maintainer-role">maintainer</a>:</p>
 <p><a class="reference external image-reference" href="https://github.com/CRogos"><img alt="CRogos" src="https://github.com/CRogos.png?size=40px" /></a></p>
-<p>This module is part of the <a class="reference external" href="https://github.com/OCA/hr-expense/tree/19.0/hr_expense_trip">OCA/hr-expense</a> project on GitHub.</p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/hr-expense/tree/20.0/hr_expense_trip">OCA/hr-expense</a> project on GitHub.</p>
 <p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
 </div>
 </div>

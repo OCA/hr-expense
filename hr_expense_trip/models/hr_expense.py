@@ -62,20 +62,13 @@ class HrExpense(models.Model):
             "target": "new",
         }
 
-    def action_post(self):
-        # Check if any expense has a linked trip that is not in "done" state
-        for expense in self:
-            if expense.trip_id and expense.trip_id.state not in ("done", "paid"):
-                raise UserError(
-                    self.env._(
-                        "Cannot post expense '%(expense)s' because it is linked to "
-                        "trip '%(trip)s' which is not in 'Done' state. "
-                        "Please mark the trip as done first.",
-                        expense=expense.name,
-                        trip=expense.trip_id.display_name,
-                    )
-                )
-        return super().action_post()
+    def _create_move(self):
+        # Approval creates the journal entries, except for the expenses of a
+        # trip: those are created together from the trip ("Create Journal
+        # Entry"), once it is done.
+        if self.env.context.get("hr_expense_trip_create_move"):
+            return super()._create_move()
+        return super(HrExpense, self.filtered(lambda e: not e.trip_id))._create_move()
 
     def _prepare_trip_create_vals(self, employee, expenses):
         """Prepare values for creating a trip from selected expenses.

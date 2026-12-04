@@ -7,7 +7,7 @@
     >
         <xpath expr="." position="inside">
             <button
-                t-if="displayCreateTrip()"
+                t-if="this.displayCreateTrip()"
                 class="d-none d-md-block btn btn-secondary"
                 t-on-click="() => this.onClick('action_create_trip')"
             >

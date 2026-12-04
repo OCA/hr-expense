@@ -3,7 +3,7 @@
 
 {
     "name": "Expense Trip",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Human Resources",
     "author": "Odoo Community Association (OCA)",
     "maintainers": ["CRogos"],
@@ -14,8 +14,7 @@
     "data": [
         "data/ir_sequence_data.xml",
         "data/mail_activity_type_data.xml",
-        "security/hr_trip_security.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/hr_trip_views.xml",
         "views/hr_expense_views.xml",
         "report/report_hr_trip.xml",

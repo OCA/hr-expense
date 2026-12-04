@@ -35,26 +35,6 @@
                 />
             </xpath>
             <xpath
-                expr="//form/header/button[@name='action_post' and hasclass('o_expense_post')]"
-                position="attributes"
-            >
-                <attribute
-                    name="invisible"
-                    add="context.get('default_trip_id') or trip_id"
-                    separator=" or "
-                />
-            </xpath>
-            <xpath
-                expr="//form/header/button[@name='action_post' and hasclass('o_expense_post_highlight')]"
-                position="attributes"
-            >
-                <attribute
-                    name="invisible"
-                    add="context.get('default_trip_id') or trip_id"
-                    separator=" or "
-                />
-            </xpath>
-            <xpath
                 expr="//button[@name='action_reset' and @groups='account.group_account_invoice']"
                 position="attributes"
             >

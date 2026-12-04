@@ -8,7 +8,7 @@ class TestHrTripJs(HttpCase):
     def test_js(self):
         self.browser_js(
             "/web/tests?headless&loglevel=2&preset=desktop&timeout=15000"
-            "&filter=hr_expense_trip/trip_daterange_field",
+            "&filter=hr_expense_trip",
             "",
             "",
             login="admin",

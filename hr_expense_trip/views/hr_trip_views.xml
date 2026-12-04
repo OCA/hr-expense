@@ -56,6 +56,7 @@
                         string="Create Journal Entry"
                         class="btn-primary"
                         invisible="not can_create_bill"
+                        groups="hr_expense.group_hr_expense_team_approver"
                     />
                     <field
                         name="state"
@@ -81,7 +82,7 @@
                         <button
                             name="action_open_account_move"
                             class="oe_stat_button"
-                            icon="fa-bars"
+                            icon="menu"
                             type="object"
                             invisible="not account_move_ids"
                             groups="account.group_account_invoice"

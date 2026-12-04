@@ -1,22 +1,23 @@
 import {DateTimeField, dateRangeField} from "@web/views/fields/datetime/datetime_field";
-import {DateTimePicker} from "@web/core/datetime/datetime_picker";
+import {DateTimePicker, dateTimePickerProps} from "@web/core/datetime/datetime_picker";
 import {Time} from "@web/core/l10n/time";
 import {patch} from "@web/core/utils/patch";
 import {registry} from "@web/core/registry";
+import {t} from "@odoo/owl";
 
 /**
  * Optional time used by the picker for empty values, instead of the current
  * hour. Without the prop, the standard behaviour is kept.
  */
-patch(DateTimePicker.props, {
-    defaultTime: {type: Object, optional: true},
+patch(dateTimePickerProps, {
+    defaultTime: t.object().optional(),
 });
 
 patch(DateTimePicker.prototype, {
-    getTimeValues(props) {
-        const timeValues = super.getTimeValues(props);
+    getTimeValues(props, values) {
+        const timeValues = super.getTimeValues(props, values);
         if (props.defaultTime) {
-            for (const [index, value] of this.values.entries()) {
+            for (const [index, value] of values.entries()) {
                 if (!value && timeValues[index]) {
                     timeValues[index] = new Time(props.defaultTime);
                 }
@@ -27,10 +28,12 @@ patch(DateTimePicker.prototype, {
 });
 
 export class TripDateRangeField extends DateTimeField {
-    setup() {
-        super.setup();
+    getPickerProps() {
         // Trips start and end at midnight unless the user sets another time.
-        this.state.defaultTime = {hour: 0, minute: 0, second: 0};
+        return {
+            ...super.getPickerProps(),
+            defaultTime: {hour: 0, minute: 0, second: 0},
+        };
     }
 }
 
