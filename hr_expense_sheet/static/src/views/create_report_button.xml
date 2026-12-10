@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="hr_expense_sheet.CreateReportButton">
+        <button
+            t-if="displayCreateReport()"
+            class="btn btn-secondary"
+            t-on-click="() => this.action_show_expenses_to_submit()"
+        >
+            Create Report
+        </button>
+    </t>
+</templates>

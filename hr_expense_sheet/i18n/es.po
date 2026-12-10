@@ -185,7 +185,7 @@ msgstr "Compañía"
 
 #. module: hr_expense_sheet
 #. odoo-javascript
-#: code:addons/hr_expense_sheet/static/src/views/list.xml:0
+#: code:addons/hr_expense_sheet/static/src/views/create_report_button.xml:0
 #: model_terms:ir.ui.view,arch_db:hr_expense_sheet.hr_expense_view_form
 msgid "Create Report"
 msgstr "Crear informe"
