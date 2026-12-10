@@ -1,4 +1,5 @@
 import {ExpenseListController} from "@hr_expense/views/list";
+import {getExpenseReportControllerPatch} from "./expense_report_patch.esm";
 import {ListController} from "@web/views/list/list_controller";
 import {ListRenderer} from "@web/views/list/list_renderer";
 import {listView} from "@web/views/list/list_view";
@@ -8,45 +9,7 @@ import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
 import {user} from "@web/core/user";
 
-patch(ExpenseListController.prototype, {
-    displayCreateReport() {
-        const usesSampleData = this.model.useSampleModel;
-        const records = this.model.root.selection;
-        return (
-            !usesSampleData &&
-            records.length &&
-            records.some((record) => record.data.state === "draft") &&
-            records.some((record) => !record.data.sheet_id)
-        );
-    },
-    displaySubmit() {
-        const records = this.model.root.selection;
-        return (
-            super.displaySubmit() && records.every((record) => !record.data.sheet_id)
-        );
-    },
-    displayApprove() {
-        const records = this.model.root.selection;
-        return (
-            super.displayApprove() && records.every((record) => !record.data.sheet_id)
-        );
-    },
-    displayPost() {
-        const records = this.model.root.selection;
-        return super.displayPost() && records.every((record) => !record.data.sheet_id);
-    },
-    async action_show_expenses_to_submit() {
-        const records = this.model.root.selection;
-        const res = await this.orm.call(
-            this.model.config.resModel,
-            "get_expenses_to_submit",
-            [records.map((record) => record.resId)]
-        );
-        if (res) {
-            await this.actionService.doAction(res, {});
-        }
-    },
-});
+patch(ExpenseListController.prototype, getExpenseReportControllerPatch());
 
 export class ExpenseSheetListController extends ListController {
     setup() {
