@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="hr_expense.KanbanView" t-inherit-mode="extension">
+        <button t-if="!env.isSmall" position="before">
+            <t t-call="hr_expense_sheet.CreateReportButton" />
+        </button>
+    </t>
+</templates>
