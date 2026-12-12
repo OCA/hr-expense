@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-16 13:46+0000\n"
+"PO-Revision-Date: 2026-12-12 16:46+0000\n"
 "Last-Translator: Matjaz Mozetic <matjaz@luxim.si>\n"
 "Language-Team: none\n"
 "Language: sl\n"
@@ -282,23 +282,23 @@ msgstr "Izberite blagajnika drobne blagajne"
 #: model:ir.model.fields.selection,name:hr_expense_petty_cash.selection__petty_cash_transaction__source__refill
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
 msgid "Refill"
-msgstr ""
+msgstr "Napolni"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__source
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
 msgid "Source"
-msgstr ""
+msgstr "Vir"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_list
 msgid "Total In"
-msgstr ""
+msgstr "Skupaj noter"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_list
 msgid "Total Out"
-msgstr ""
+msgstr "Skupaj ven"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__transaction_count
