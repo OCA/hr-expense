@@ -380,8 +380,8 @@ related expense lines under a single business trip.</p>
 <p>Key features:</p>
 <ul class="simple">
 <li>Create trips with employee, date range, partner, and reason.</li>
-<li>Per-company trip numbering (<tt class="docutils literal"><span class="pre">TP-&lt;year&gt;-0001</span></tt>), created automatically
-for existing and newly created companies.</li>
+<li>Per-company trip numbering (<tt class="docutils literal"><span class="pre">TP-&lt;year&gt;-0001</span></tt>), created
+automatically for existing and newly created companies.</li>
 <li>Link existing expense lines to a trip from the trip form.</li>
 <li>Open linked expenses directly from the trip to review details.</li>
 <li>Optional manager approval flow before collecting receipts.</li>
@@ -419,8 +419,9 @@ handled, and additional workflows can be triggered after approval
 (for example an A1 certificate process).<ul>
 <li>If <strong>Require Trip Approval</strong> is disabled (default), the trip moves
 directly to <em>Collect Receipts</em>.</li>
-<li>Otherwise, if the requester is already an allowed approver for that
-trip, it is approved immediately without creating an activity.</li>
+<li>Otherwise, if the requester is already an allowed approver for
+that trip, it is approved immediately without creating an
+activity.</li>
 <li>Otherwise, a <em>Trip Approval Request</em> activity is created for the
 employee’s manager (or the expense approver if no manager is set).
 The activity is marked as done when the trip is approved.</li>
