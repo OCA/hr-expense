@@ -6,38 +6,45 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "\n"
 "Note: pending amount clearing is %(symbol)s%(amount)s"
 msgstr ""
+"\n"
+"Nota: o importe pendente de compensación é %(symbol)s%(amount)s"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee__advance_count
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_base__advance_count
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_public__advance_count
+#, fuzzy
 msgid "# of Advance"
-msgstr ""
+msgstr "N.º de anticipos"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "A remaining advance return of %(amount)s %(symbol)s with the reference "
 "%(ref)s related to your expense %(name)s has been made."
 msgstr ""
+"Realizouse unha devolución de anticipo restante de %(amount)s %(symbol)s coa "
+"referencia %(ref)s relacionada co seu gasto %(name)s."
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_account_payment__advance_id
@@ -45,23 +52,27 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_sheet_view_search
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_search
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_employee_form
+#, fuzzy
 msgid "Advance"
-msgstr ""
+msgstr "Anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_sheet_view_search
+#, fuzzy
 msgid "Advance (not cleared)"
-msgstr ""
+msgstr "Anticipo (sen compensar)"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_hr_expense_sheet_advance_clearing
+#, fuzzy
 msgid "Advance Clearing"
-msgstr ""
+msgstr "Compensación de anticipos"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_residual
+#, fuzzy
 msgid "Advance Remaining"
-msgstr ""
+msgstr "Anticipo restante"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
@@ -69,298 +80,349 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee__advance_sheet_ids
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_base__advance_sheet_ids
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_public__advance_sheet_ids
-#, python-format
+#, fuzzy, python-format
 msgid "Advance Sheet"
-msgstr ""
+msgstr "Folla de anticipos"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Advance clearing must not contain any advance expense line"
 msgstr ""
+"A compensación de anticipos non debe conter ningunha liña de gasto de "
+"anticipo"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Advance must contain only advance expense line"
-msgstr ""
+msgstr "O anticipo só debe conter liñas de gasto de anticipo"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Advance: %s has no amount to clear"
-msgstr ""
+msgstr "Anticipo: %s non ten importe que liquidar"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_my_hr_advance_sheet
 #: model:ir.ui.menu,name:hr_expense_advance_clearing.menu_my_hr_advance_sheet
+#, fuzzy
 msgid "Advances"
-msgstr ""
+msgstr "Anticipos"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_residual
+#, fuzzy
 msgid "Amount to clear"
-msgstr ""
+msgstr "Importe para compensar"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_residual
+#, fuzzy
 msgid "Amount to clear of this expense sheet in company currency"
-msgstr ""
+msgstr "Importe para compensar desta folla de gastos na moeda da empresa"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_hr_employee_base
+#, fuzzy
 msgid "Basic Employee"
-msgstr ""
+msgstr "Empregado básico"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_id
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_hr_expense_sheet_form
+#, fuzzy
 msgid "Clear Advance"
-msgstr ""
+msgstr "Compensar anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_sheet_view_search
+#, fuzzy
 msgid "Clearing"
-msgstr ""
+msgstr "Compensar"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_count
+#, fuzzy
 msgid "Clearing Count"
-msgstr ""
+msgstr "Número de compensacións"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__clearing_product_id
+#, fuzzy
 msgid "Clearing Product"
-msgstr ""
+msgstr "Produto de compensación"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_sheet_ids
+#, fuzzy
 msgid "Clearing Sheet"
-msgstr ""
+msgstr "Folla de compensación"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Clearing Sheets"
-msgstr ""
+msgstr "Follas de compensación"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_hr_expense_sheet_form
+#, fuzzy
 msgid "Clearings"
-msgstr ""
+msgstr "Compensacións"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_employee__advance_count
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_employee_base__advance_count
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_employee_public__advance_count
+#, fuzzy
 msgid "Count advance sheet in expense report"
-msgstr ""
+msgstr "Contar as follas de anticipos no informe de gastos"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_hr_expense_sheet_advance_clearing
+#, fuzzy
 msgid "Create a new expense report"
-msgstr ""
+msgstr "Crear un novo informe de gastos"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__advance
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__advance
 #: model:product.template,name:hr_expense_advance_clearing.product_emp_advance_product_template
+#, fuzzy
 msgid "Employee Advance"
-msgstr ""
+msgstr "Anticipo de empregado"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Employee advance product has no payable account"
-msgstr ""
+msgstr "O produto de anticipo de empregado non ten conta a pagar"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Employee advance, account must be the same payable account"
-msgstr ""
+msgstr "Anticipo de empregado: a conta debe ser a mesma conta a pagar"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Employee advance, all taxes must be removed"
-msgstr ""
+msgstr "Anticipo de empregado: deben retirarse todos os impostos"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Employee advance, paid by must be employee"
-msgstr ""
+msgstr "Anticipo de empregado: o pagador debe ser o empregado"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Employee advance, selected product is not valid"
-msgstr ""
+msgstr "Anticipo de empregado: o produto seleccionado non é válido"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_hr_expense
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_search
+#, fuzzy
 msgid "Expense"
-msgstr ""
+msgstr "Gasto"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_hr_expense_sheet
+#, fuzzy
 msgid "Expense Report"
-msgstr ""
+msgstr "Informe de gastos"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__av_line_id
+#, fuzzy
 msgid "Expense created from this advance expense line"
-msgstr ""
+msgstr "Gasto creado a partir desta liña de gasto de anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_my_hr_expense_sheet
 #: model:ir.ui.menu,name:hr_expense_advance_clearing.menu_my_hr_expense_sheet
+#, fuzzy
 msgid "Expenses"
-msgstr ""
+msgstr "Gastos"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__amount_payable
+#, fuzzy
 msgid "Final regiter payment amount even after advance clearing"
 msgstr ""
+"Importe final do pagamento rexistrado mesmo despois da compensación do "
+"anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_advance_sheet
+#, fuzzy
 msgid "No advance report found. Let's create one!"
-msgstr ""
+msgstr "Non se atopou ningún informe de anticipo. Cree un!"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_expense_sheet
+#, fuzzy
 msgid "No expense report found. Let's create one!"
-msgstr ""
+msgstr "Non se atoparon informes de gastos. Cremos un!"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_advance_sheet
+#, fuzzy
 msgid ""
 "Once you have created your advance, submit it to your manager who will "
 "validate it."
 msgstr ""
+"Unha vez creado o seu anticipo, envíeo ao seu responsable, que o validará."
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_hr_expense_sheet_advance_clearing
+#, fuzzy
 msgid ""
 "Once you have created your expense, submit it to your manager who will\n"
 "                validate it."
 msgstr ""
+"Unha vez creado o seu gasto, envíeo ao seu responsable, que o\n"
+"                validará."
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_expense_sheet
+#, fuzzy
 msgid ""
 "Once you have created your expense, submit it to your manager who will "
 "validate it."
-msgstr ""
+msgstr "Cando teña creado o seu gasto, envíeo ao seu xerente para que o valide."
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
+#, fuzzy
 msgid "Optional clearing product is used during clear advance"
-msgstr ""
+msgstr "O produto de compensación opcional úsase ao compensar o anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__clearing_product_id
+#, fuzzy
 msgid ""
 "Optional: On the clear advance, the clearing product will create default "
 "product line."
 msgstr ""
+"Opcional: ao compensar o anticipo, o produto de compensación creará unha "
+"liña de produto predeterminada."
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__amount_payable
+#, fuzzy
 msgid "Payable Amount"
-msgstr ""
+msgstr "Importe a pagar"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_account_payment
+#, fuzzy
 msgid "Payments"
-msgstr ""
+msgstr "Pagamentos"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__av_line_id
+#, fuzzy
 msgid "Ref: Advance"
-msgstr ""
+msgstr "Ref: anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_account_payment_register
+#, fuzzy
 msgid "Register Payment"
-msgstr ""
+msgstr "Rexistrar pagamento"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_residual
+#, fuzzy
 msgid "Remaining amount to clear the selected advance sheet"
-msgstr ""
+msgstr "Importe restante para compensar a folla de anticipo seleccionada"
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_account_payment_search
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_hr_expense_sheet_form
+#, fuzzy
 msgid "Return Advance"
-msgstr ""
+msgstr "Devolver anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_sheet_ids
+#, fuzzy
 msgid "Show reference clearing on advance"
-msgstr ""
+msgstr "Mostrar a referencia da compensación no anticipo"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_id
+#, fuzzy
 msgid "Show remaining advance of this employee"
-msgstr ""
+msgstr "Mostrar o anticipo restante deste empregado"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "This operation is not allowed as some advance amount was already cleared/returned.\n"
 "Please cancel those documents first."
 msgstr ""
+"Esta operación non está permitida porque xa se compensou/devolveu parte do "
+"importe do anticipo.\n"
+"Cancele primeiro eses documentos."
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can only register payment for posted journal entries."
-msgstr ""
+msgstr "Só pode rexistrar o pagamento dos asentos contables publicados."
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You can't create payments for entries belonging to different companies."
 msgstr ""
+"Non pode crear pagamentos para asentos que pertenzan a empresas diferentes."
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You can't register a payment because there is nothing left to pay on the "
 "selected journal items."
 msgstr ""
+"Non pode rexistrar un pagamento porque non queda nada por pagar nos apuntes "
+"contables seleccionados."
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You cannot return advance more than actual remaining "
 "(%(symbol)s%(amount)s)%(more_info)s"
 msgstr ""
+"Non pode devolver un anticipo superior ao restante actual (%(symbol)s%"
+"(amount)s)%(more_info)s"
