@@ -4,13 +4,12 @@
 import base64
 import re
 from datetime import datetime
-from unittest.mock import patch
 
 from lxml import etree
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from odoo.addons.hr_expense.tests.common import TestExpenseCommon
 from odoo.addons.mail.tests.common import mail_new_test_user
@@ -281,8 +280,7 @@ class TestHrTrip(TestExpenseCommon):
         trip.action_request_approval()
         self.assertEqual(trip.state, "receipts")
 
-        with patch.object(type(trip), "_ensure_trip_report_created"):
-            trip.action_done()
+        trip.action_done()
         self.assertEqual(trip.state, "done")
 
     def test_auto_approve_enabled(self):
@@ -393,44 +391,26 @@ class TestHrTrip(TestExpenseCommon):
             )
 
     def test_expense_default_trip_preselected(self):
+        """An expense created in the trip's Expenses tab is linked to the trip
+        and preset with the trip's employee, not the employee of the user."""
         trip = self._create_employee_trip(
             name="Preselect Trip",
             start=datetime(2024, 12, 1),
             end=datetime(2024, 12, 15),
         )
-        expense_model = self.env["hr.expense"].with_context(
-            default_date=datetime(2024, 12, 5),
-            default_employee_id=self.employee_employee.id,
-        )
-        result = expense_model.default_get(["trip_id", "date", "employee_id"])
-
-        if (
-            result.get("date") == datetime(2024, 12, 5)
-            and result.get("employee_id") == self.employee_employee.id
-        ):
-            self.assertEqual(result.get("trip_id"), trip.id)
-        else:
-            found_trip = self.env["hr.trip"].search(
-                [
-                    ("employee_id", "=", self.employee_employee.id),
-                    ("start_date", "<=", datetime(2024, 12, 5)),
-                    ("end_date", ">=", datetime(2024, 12, 5)),
-                ],
-                limit=1,
-            )
-            self.assertEqual(found_trip, trip)
-
-    def test_expense_default_trip_not_preselected(self):
-        outside_date = datetime(2025, 3, 15)
-        found_trip = self.env["hr.trip"].search(
-            [
-                ("employee_id", "=", self.employee_employee.id),
-                ("start_date", "<=", outside_date),
-                ("end_date", ">=", outside_date),
-            ],
-            limit=1,
-        )
-        self.assertFalse(found_trip, "No trip should match this date")
+        self.assertNotEqual(self.user_manager.employee_id, self.employee_employee)
+        with Form(trip.with_user(self.user_manager)) as trip_form:
+            with trip_form.expense_ids.new() as expense_form:
+                self.assertEqual(expense_form.employee_id, self.employee_employee)
+                self.assertEqual(expense_form.trip_id, trip)
+                expense_form.name = "Preselected Taxi"
+                expense_form.product_id = self.product_c
+                expense_form.total_amount_currency = 35.0
+                expense_form.date = datetime(2024, 12, 5).date()
+        expense = trip.expense_ids
+        self.assertEqual(expense.name, "Preselected Taxi")
+        self.assertEqual(expense.trip_id, trip)
+        self.assertEqual(expense.employee_id, self.employee_employee)
 
     def test_can_create_bill_false_when_no_expenses(self):
         trip = self.env["hr.trip"].create(
@@ -603,53 +583,6 @@ class TestHrTrip(TestExpenseCommon):
         with self.assertRaises(UserError):
             expense.action_post()
 
-    def test_expense_posting_allowed_when_trip_done(self):
-        """Expense posting should be allowed if trip is in done state."""
-        trip = self._create_employee_trip(name="Posting Allow Trip")
-
-        expense = self.env["hr.expense"].create(
-            {
-                "name": "Taxi from Airport",
-                "employee_id": self.employee_employee.id,
-                "date": datetime(2024, 8, 6),
-                "total_amount": 50.0,
-                "trip_id": trip.id,
-            }
-        )
-
-        # Set approval state to approved so it can be posted
-        expense.write({"approval_state": "approved"})
-
-        # This should succeed without raising our UserError from the trip validation
-        trip.sudo().write({"state": "done"})
-        # (it may fail later in the posting process, but not due to trip state)
-        try:
-            expense.action_post()
-        except Exception as e:
-            # As long as it's not our UserError about the trip state, it's fine
-            self.assertNotIn("trip", str(e).lower())
-
-    def test_expense_posting_allowed_without_trip(self):
-        """Expense posting should be allowed if there is no trip."""
-        expense = self.env["hr.expense"].create(
-            {
-                "name": "Standalone Expense",
-                "employee_id": self.employee_employee.id,
-                "date": datetime(2024, 8, 7),
-                "total_amount": 25.0,
-            }
-        )
-
-        # Set approval state to approved so it can be posted
-        expense.write({"approval_state": "approved"})
-
-        # This should succeed without raising our UserError from the trip validation
-        try:
-            expense.action_post()
-        except Exception as e:
-            # As long as it's not our UserError about the trip state, it's fine
-            self.assertNotIn("trip", str(e).lower())
-
     def test_employee_cannot_change_when_expenses_exist(self):
         trip = self._create_employee_trip(name="Employee Lock Trip")
         expense = self.env["hr.expense"].create(
@@ -689,8 +622,7 @@ class TestHrTrip(TestExpenseCommon):
             }
         )
 
-        with patch.object(type(trip), "_ensure_trip_report_created"):
-            trip.with_user(self.user_employee).action_done()
+        trip.with_user(self.user_employee).action_done()
 
         self.assertEqual(trip.state, "done")
         self.assertEqual(expense.state, "submitted")
@@ -754,50 +686,6 @@ class TestHrTrip(TestExpenseCommon):
         with self.assertRaises(UserError):
             expense.with_user(self.user_employee).action_create_trip()
 
-    def test_action_post_trip_pdf_created(self):
-        """Test that action_post ensures trip PDF is created on the trip."""
-        trip = self._create_employee_trip(name="PDF Creation Trip")
-
-        # Create a company-paid expense
-        product = self.env["product.product"].search(
-            [("can_be_expensed", "=", True)],
-            limit=1,
-        )
-        self.assertTrue(product)
-
-        expense = self.env["hr.expense"].create(
-            {
-                "name": "Test Expense",
-                "employee_id": self.employee_employee.id,
-                "product_id": product.id,
-                "date": datetime(2024, 8, 1),
-                "total_amount": 100.0,
-                "payment_mode": "company_account",
-                "trip_id": trip.id,
-            }
-        )
-        expense.write({"approval_state": "approved"})
-        trip.sudo().write({"state": "done"})
-
-        # Post should create trip PDF
-        with patch.object(
-            type(trip),
-            "_gather_trip_attachments",
-            return_value=self.env["ir.attachment"],
-        ):
-            with patch.object(type(trip), "_copy_attachments_to_moves"):
-                trip.with_user(self.user_admin).action_post()
-
-        # Verify trip PDF was created
-        trip_pdf = self.env["ir.attachment"].search(
-            [
-                ("res_model", "=", "hr.trip"),
-                ("res_id", "=", trip.id),
-                ("name", "ilike", "Trip Report.pdf"),
-            ]
-        )
-        self.assertTrue(trip_pdf, "Trip PDF should be created on the trip")
-
     def test_action_post_company_paid_attachments(self):
         """Test that company-paid move receives trip and expense attachments."""
         trip = self._create_employee_trip(name="Attachment Trip")
@@ -832,9 +720,7 @@ class TestHrTrip(TestExpenseCommon):
                 "mimetype": "application/pdf",
             }
         )
-        expense.write({"approval_state": "approved"})
-
-        trip.sudo().write({"state": "done"})
+        self._finish_trip_and_approve(trip)
         # Post trip (company_account expenses should create moves immediately)
         trip.with_user(self.user_admin).action_post()
 
@@ -883,10 +769,9 @@ class TestHrTrip(TestExpenseCommon):
                     "trip_id": trip.id,
                 }
             )
-            expense.write({"approval_state": "approved"})
             expenses.append(expense)
 
-        trip.sudo().write({"state": "done"})
+        self._finish_trip_and_approve(trip)
         # Post trip
         trip.with_user(self.user_admin).action_post()
 
@@ -958,9 +843,7 @@ class TestHrTrip(TestExpenseCommon):
                 "mimetype": "application/pdf",
             }
         )
-        expense.write({"approval_state": "approved"})
-
-        trip.sudo().write({"state": "done"})
+        self._finish_trip_and_approve(trip)
         # Post trip
         trip.with_user(self.user_admin).action_post()
 
@@ -988,112 +871,72 @@ class TestHrTrip(TestExpenseCommon):
             "total_amount": amount,
             "payment_mode": "own_account",
             "account_id": self.expense_account.id,
+            "product_id": self.product_c.id,
         }
         if trip:
             vals["trip_id"] = trip.id
         return self.env["hr.expense"].create(vals)
 
-    def test_prepare_receipts_vals_ref_includes_trip_name_and_dates(self):
-        """_prepare_receipts_vals should prefix ref with trip name and dates."""
-        trip = self._create_employee_trip(
-            code="TP-2024-0027",
-            name="Berlin Conference",
-            start=datetime(2024, 9, 1),
-            end=datetime(2024, 9, 5),
-        )
-        expense = self._create_own_account_expense(
-            "Hotel Berlin", datetime(2024, 9, 3), 200.0, trip=trip
-        )
+    def _finish_trip_and_approve(self, trip):
+        """Mark the trip as done like the employee does, which submits its
+        expenses, and approve them as the expense manager."""
+        trip_as_employee = trip.with_user(self.user_employee)
+        if trip.state == "draft":
+            trip_as_employee.action_request_approval()
+        trip_as_employee.action_done()
+        self.assertEqual(trip.state, "done")
+        trip.expense_ids.with_user(self.user_manager).action_approve()
+        self.assertEqual(set(trip.expense_ids.mapped("state")), {"approved"})
 
-        vals = expense._prepare_receipts_vals()
-
-        self.assertEqual(len(vals), 1)
-        self.assertEqual(
-            vals[0]["ref"], "TP-2024-0027 (01.09.2024 - 05.09.2024): Berlin Conference"
-        )
-
-    def test_prepare_receipts_vals_ref_unchanged_without_trip(self):
-        """_prepare_receipts_vals should not modify ref when expense has no trip."""
-        expense = self._create_own_account_expense(
-            "Standalone Meal", datetime(2024, 9, 10), 50.0
-        )
-
-        vals = expense._prepare_receipts_vals()
-
-        self.assertEqual(len(vals), 1)
-        self.assertEqual(vals[0]["ref"], "Standalone Meal")
-
-    def test_prepare_receipts_vals_separate_vals_per_trip(self):
-        """Expenses linked to different trips produce separate receipts vals."""
+    def test_post_receipt_ref_per_trip(self):
+        """Employee-paid expenses posted together get one receipt per trip,
+        whose reference names the trip; expenses without trip keep theirs."""
         trip_a = self._create_employee_trip(
-            code="TP-2024-0027",
-            name="Paris Summit",
-            start=datetime(2024, 10, 1),
-            end=datetime(2024, 10, 3),
-        )
-        trip_b = self._create_employee_trip(
-            code="TP-2024-0028",
-            name="London Workshop",
-            start=datetime(2024, 10, 10),
-            end=datetime(2024, 10, 12),
-        )
-        expense_a = self._create_own_account_expense(
-            "Flight to Paris", datetime(2024, 10, 1), 300.0, trip=trip_a
-        )
-        expense_b = self._create_own_account_expense(
-            "Hotel London", datetime(2024, 10, 10), 250.0, trip=trip_b
-        )
-
-        vals = (expense_a | expense_b)._prepare_receipts_vals()
-
-        self.assertEqual(len(vals), 2)
-        refs = {v["ref"] for v in vals}
-        self.assertIn("TP-2024-0027 (01.10.2024 - 03.10.2024): Paris Summit", refs)
-        self.assertIn("TP-2024-0028 (10.10.2024 - 12.10.2024): London Workshop", refs)
-
-    def test_prepare_receipts_vals_multiple_expenses_same_trip(self):
-        """Multiple expenses linked to the same trip are grouped into one receipt."""
-        trip = self._create_employee_trip(
             code="TP-2024-0027",
             name="Tokyo Visit",
             start=datetime(2024, 11, 1),
             end=datetime(2024, 11, 7),
         )
-        expense_1 = self._create_own_account_expense(
-            "Flight", datetime(2024, 11, 1), 800.0, trip=trip
+        trip_b = self._create_employee_trip(
+            code="TP-2024-0028",
+            name=False,
+            start=datetime(2024, 11, 10),
+            end=datetime(2024, 11, 12),
         )
-        expense_2 = self._create_own_account_expense(
-            "Hotel", datetime(2024, 11, 2), 600.0, trip=trip
+        flight = self._create_own_account_expense(
+            "Flight", datetime(2024, 11, 1), 800.0, trip=trip_a
         )
+        hotel = self._create_own_account_expense(
+            "Hotel", datetime(2024, 11, 2), 600.0, trip=trip_a
+        )
+        train = self._create_own_account_expense(
+            "Train", datetime(2024, 11, 10), 120.0, trip=trip_b
+        )
+        lunch = self._create_own_account_expense(
+            "Office Lunch", datetime(2024, 11, 20), 15.0
+        )
+        self._finish_trip_and_approve(trip_a)
+        self._finish_trip_and_approve(trip_b)
+        lunch.with_user(self.user_employee).action_submit()
+        lunch.with_user(self.user_manager).action_approve()
 
-        vals = (expense_1 | expense_2)._prepare_receipts_vals()
+        self.post_expenses_with_wizard(flight | hotel | train | lunch)
 
-        self.assertEqual(len(vals), 1)
-        self.assertTrue(
-            vals[0]["ref"].startswith("TP-2024-0027 (01.11.2024 - 07.11.2024):")
+        self.assertEqual(flight.account_move_id, hotel.account_move_id)
+        self.assertEqual(
+            len((flight | train | lunch).account_move_id),
+            3,
+            "Each trip and the expense without trip get their own receipt",
         )
-
-    def test_prepare_receipts_vals_mixed_trip_and_no_trip(self):
-        """Expenses with and without trips are each handled correctly."""
-        trip = self._create_employee_trip(
-            code="TP-2024-0027",
-            name="Rome Trip",
-            start=datetime(2024, 12, 5),
-            end=datetime(2024, 12, 8),
+        self.assertEqual(
+            flight.account_move_id.ref,
+            "TP-2024-0027 (01.11.2024 - 07.11.2024): Tokyo Visit",
         )
-        expense_with_trip = self._create_own_account_expense(
-            "Train to Rome", datetime(2024, 12, 5), 120.0, trip=trip
+        # A trip without name does not add ": False"
+        self.assertEqual(
+            train.account_move_id.ref, "TP-2024-0028 (10.11.2024 - 12.11.2024)"
         )
-        expense_no_trip = self._create_own_account_expense(
-            "Office Lunch", datetime(2024, 12, 3), 15.0
-        )
-
-        vals = (expense_with_trip | expense_no_trip)._prepare_receipts_vals()
-
-        self.assertEqual(len(vals), 2)
-        refs = {v["ref"] for v in vals}
-        self.assertIn("TP-2024-0027 (05.12.2024 - 08.12.2024): Rome Trip", refs)
-        self.assertIn("Office Lunch", refs)
+        self.assertEqual(lunch.account_move_id.ref, "Office Lunch")
 
     def _set_require_approval(self, value):
         self.env["res.config.settings"].create(
@@ -1189,9 +1032,6 @@ class TestHrTrip(TestExpenseCommon):
         expense = self._create_own_account_expense(
             "Taxi", datetime(2025, 5, 1), 20.0, trip=trip
         )
-        vals = expense._prepare_receipts_vals()
-        self.assertEqual(vals[0]["ref"], "TP-2025-0001 (01.05.2025 - 02.05.2025)")
-
         attachment = trip._ensure_trip_report_created()
         self.assertEqual(attachment.name, "TP-2025-0001 - Trip Report.pdf")
         self.assertEqual(trip.display_name, "TP-2025-0001")
@@ -1255,10 +1095,10 @@ class TestHrTrip(TestExpenseCommon):
         expense = self._create_own_account_expense(
             "Taxi", datetime(2025, 6, 1), 20.0, trip=trip
         )
-        vals = expense._prepare_receipts_vals()
-        self.assertEqual(vals[0]["ref"], "(01.06.2025 - 02.06.2025)")
-        attachment = trip._ensure_trip_report_created()
-        self.assertEqual(attachment.name, "Trip Report.pdf")
+        self._finish_trip_and_approve(trip)
+        self.assertEqual(trip.report_attachment_id.name, "Trip Report.pdf")
+        self.post_expenses_with_wizard(expense)
+        self.assertEqual(expense.account_move_id.ref, "(01.06.2025 - 02.06.2025)")
 
     def test_trip_display_name_with_code_and_name(self):
         self.assertEqual(
@@ -1432,10 +1272,7 @@ class TestHrTrip(TestExpenseCommon):
                 "trip_id": trip.id,
             }
         )
-        expense.write({"approval_state": "approved"})
-        trip.sudo().write({"state": "receipts"})
-        trip.action_done()
-        self.assertEqual(trip.state, "done")
+        self._finish_trip_and_approve(trip)
         self.post_expenses_with_wizard(expense)
         self.assertTrue(expense.account_move_id)
         self.assertEqual(trip.state, "done")
