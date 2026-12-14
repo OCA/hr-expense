@@ -9,27 +9,28 @@ export class ExpenseLinesListRenderer extends ListRenderer {
         this.store = useService("mail.store");
 
         this.sheetId = this.env.model.root.resId;
-        this.sheetThread = this.store.Thread.insert({
+        this.sheetThread = this.store["mail.thread"].insert({
             model: "hr.expense.sheet",
             id: this.sheetId,
         });
     }
 
     /** @override **/
-    async onCellClicked(record, column, ev) {
+    async onCellClicked(record, column, ev, newWindow) {
         const attachmentChecksum = record.data.message_main_attachment_checksum;
 
         if (
             attachmentChecksum &&
-            this.sheetThread.mainAttachment?.checksum !== attachmentChecksum
+            this.sheetThread.message_main_attachment_id?.checksum !== attachmentChecksum
         ) {
-            this.sheetThread.update({
-                mainAttachment: this.sheetThread.attachments.find(
-                    (attachment) => attachment.checksum === attachmentChecksum
-                ),
-            });
+            const attachment = this.sheetThread.attachments.find(
+                (att) => att.checksum === attachmentChecksum
+            );
+            if (attachment) {
+                this.sheetThread.message_main_attachment_id = attachment;
+            }
         }
-        super.onCellClicked(record, column, ev);
+        return super.onCellClicked(record, column, ev, newWindow);
     }
 }
 

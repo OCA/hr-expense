@@ -1,4 +1,4 @@
-import {MEDIAS_BREAKPOINTS, SIZES} from "@web/core/ui/ui_service";
+import {MEDIAS_BREAKPOINTS, SIZES} from "@web/core/ui/ui_utils";
 import {ActivityMenu} from "@mail/core/web/activity_menu";
 import {patch} from "@web/core/utils/patch";
 

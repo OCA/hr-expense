@@ -149,7 +149,6 @@ class HrExpenseSheet(models.Model):
         compute="_compute_total_amount_currency",
         precompute=True,
         store=True,
-        readonly=False,
         tracking=True,
     )
     total_amount = fields.Monetary(
@@ -158,7 +157,6 @@ class HrExpenseSheet(models.Model):
         compute="_compute_total_amount",
         precompute=True,
         store=True,
-        readonly=False,
         tracking=True,
     )
     untaxed_amount_currency = fields.Monetary(
@@ -257,6 +255,9 @@ class HrExpenseSheet(models.Model):
     nb_account_move = fields.Integer(
         string="Number of Journal Entries", compute="_compute_nb_account_move"
     )
+    nb_account_payment = fields.Integer(
+        string="Number of Payments", compute="_compute_nb_account_move"
+    )
     journal_id = fields.Many2one(
         comodel_name="account.journal",
         string="Expense Journal",
@@ -336,25 +337,25 @@ class HrExpenseSheet(models.Model):
                 sheet.expense_line_ids.selectable_payment_method_line_ids
             )
 
-    @api.depends("expense_line_ids.state")
+    @api.depends("expense_line_ids.state", "expense_line_ids.account_move_id.state")
     def _compute_state(self):
         for sheet in self:
-            expenses = sheet.expense_line_ids
-            if not expenses or all(expense.state == "draft" for expense in expenses):
+            states = [expense._get_sheet_state() for expense in sheet.expense_line_ids]
+            if not states or all(state == "draft" for state in states):
                 sheet.state = "draft"
-            elif all(expense.state == "submitted" for expense in expenses):
+            elif all(state == "submitted" for state in states):
                 sheet.state = "submitted"
-            elif all(expense.state == "approved" for expense in expenses):
+            elif all(state == "approved" for state in states):
                 sheet.state = "approved"
-            elif all(expense.state == "posted" for expense in expenses):
+            elif all(state == "posted" for state in states):
                 sheet.state = "posted"
-            elif any(expense.state == "in_payment" for expense in expenses):
+            elif any(state == "in_payment" for state in states):
                 sheet.state = "in_payment"
-            elif all(expense.state == "paid" for expense in expenses):
+            elif all(state == "paid" for state in states):
                 sheet.state = "paid"
-            elif all(expense.state in ("posted", "paid") for expense in expenses):
+            elif all(state in ("posted", "paid") for state in states):
                 sheet.state = "posted"
-            elif all(expense.state == "refused" for expense in expenses):
+            elif all(state == "refused" for state in states):
                 sheet.state = "refused"
 
     @api.depends("employee_id")
@@ -383,7 +384,11 @@ class HrExpenseSheet(models.Model):
                 or len(sheet.expense_line_ids.mapped("currency_id")) > 1
             )
 
-    @api.depends("expense_line_ids.account_move_id.payment_state")
+    @api.depends(
+        "expense_line_ids.account_move_id.state",
+        "expense_line_ids.account_move_id.payment_state",
+        "expense_line_ids.account_move_id.origin_payment_id.state",
+    )
     def _compute_payment_state(self):
         for sheet in self:
             moves = sheet.expense_line_ids.account_move_id
@@ -409,9 +414,18 @@ class HrExpenseSheet(models.Model):
                     else:
                         sheet.payment_state = "not_paid"
             else:
-                # Only one move is created when the expenses are paid by the employee
-                if moves.filtered(lambda move: move.state == "posted"):
-                    sheet.payment_state = moves[:1].payment_state
+                payment_states = {
+                    expense._get_sheet_payment_state()
+                    for expense in sheet.expense_line_ids
+                }
+                if len(payment_states) <= 1:
+                    sheet.payment_state = (
+                        payment_states.pop() if payment_states else "not_paid"
+                    )
+                elif payment_states <= {"paid", "in_payment"}:
+                    sheet.payment_state = "in_payment"
+                elif payment_states & {"paid", "in_payment", "partial"}:
+                    sheet.payment_state = "partial"
                 else:
                     sheet.payment_state = "not_paid"
 
@@ -460,11 +474,16 @@ class HrExpenseSheet(models.Model):
         move_data = self.env["account.move"]._read_group(
             [("expense_sheet_id", "in", self.ids)],
             ["expense_sheet_id"],
-            ["__count"],
+            ["__count", "origin_payment_id:count"],
         )
-        result = {sheet.id: count for sheet, count in move_data}
+        result = {
+            sheet.id: (count, payment_count)
+            for sheet, count, payment_count in move_data
+        }
         for sheet in self:
-            sheet.nb_account_move = result.get(sheet.id, 0)
+            sheet.nb_account_move, sheet.nb_account_payment = result.get(
+                sheet.id, (0, 0)
+            )
 
     @api.depends_context("uid")
     @api.depends("employee_id", "manager_id", "state")
@@ -655,11 +674,11 @@ class HrExpenseSheet(models.Model):
     # Mail Thread
     # --------------------------------------------
 
-    def _track_subtype(self, init_values):
+    def _track_log_get_default_subtype(self, track_init_values):
         # Similar to what happens in hr.expense but with sheet
         self.ensure_one()
-        if "state" not in init_values:
-            return super()._track_subtype(init_values)
+        if "state" not in track_init_values:
+            return super()._track_log_get_default_subtype(track_init_values)
         match self.state:
             case "draft":
                 return self.env.ref("hr_expense_sheet.mt_expense_reset")
@@ -668,7 +687,7 @@ class HrExpenseSheet(models.Model):
             case "paid":
                 return self.env.ref("hr_expense_sheet.mt_expense_paid")
             case "approved":
-                if init_values["state"] in {
+                if track_init_values["state"] in {
                     "posted",
                     "in_payment",
                     "paid",
@@ -681,7 +700,7 @@ class HrExpenseSheet(models.Model):
                     return self.env.ref(subtype)
                 return self.env.ref("hr_expense_sheet.mt_expense_approved")
             case _:
-                return super()._track_subtype(init_values)
+                return super()._track_log_get_default_subtype(track_init_values)
 
     def _message_auto_subscribe_followers(self, updated_values, subtype_ids):
         # Similar to what happens in hr.expense
@@ -748,10 +767,7 @@ class HrExpenseSheet(models.Model):
         sheets.sudo().activity_update()
 
     def action_refuse(self):
-        expenses = self.expense_line_ids
-        action = expenses.action_refuse()
-        action["context"] = {"active_ids": expenses.ids}
-        return action
+        return self.expense_line_ids.action_refuse()
 
     def _do_refuse(self, reason):
         self.approval_state = "refused"
@@ -787,7 +803,7 @@ class HrExpenseSheet(models.Model):
             lambda x: x.payment_mode == "own_account" and not x.accounting_date
         ):
             sheet.accounting_date = sheet._geet_default_accounting_date()
-        sheets._do_create_moves()
+        sheets._do_post_moves()
 
     def action_register_payment(self):
         return self.expense_line_ids.action_pay()
@@ -802,12 +818,15 @@ class HrExpenseSheet(models.Model):
 
     def action_open_account_moves(self):
         self.ensure_one()
-        record = (
-            self.account_move_ids
-            if self.payment_mode == "own_account"
-            else self.account_move_ids.origin_payment_id
+        return self.account_move_ids._get_records_action(
+            name=self.env._("Journal Entries")
         )
-        return record._get_records_action()
+
+    def action_open_account_payments(self):
+        self.ensure_one()
+        return self.account_move_ids.origin_payment_id._get_records_action(
+            name=self.env._("Payments")
+        )
 
     # --------------------------------------------
     # Business
@@ -825,17 +844,19 @@ class HrExpenseSheet(models.Model):
         )
         self.activity_update()
 
-    def _do_create_moves(self):
-        res = self.expense_line_ids.action_post()
-        if res:
-            vals = (
-                {"accounting_date": self.accounting_date}
-                if self.accounting_date
-                else {}
-            )
-            wizard_model = self.env[res["res_model"]].with_context(**res["context"])
-            wizard = wizard_model.create(vals)
-            wizard.action_post_entry()
+    def _do_post_moves(self):
+        # The draft entries are created when the expenses are approved
+        for sheet in self:
+            moves = sheet.account_move_ids.filtered(lambda m: m.state == "draft")
+            employee_moves = moves.filtered(lambda m: not m.origin_payment_id)
+            if employee_moves:
+                vals = {"invoice_date": sheet.accounting_date}
+                if sheet.employee_journal_id:
+                    vals["journal_id"] = sheet.employee_journal_id.id
+                employee_moves.write(vals)
+                employee_moves.action_post()
+            # Company-paid expenses are posted through their payment
+            moves.origin_payment_id.action_post()
 
     def _get_default_responsible_for_approval(self):
         # Similar to what happens in hr.expense

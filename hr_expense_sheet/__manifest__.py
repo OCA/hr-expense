@@ -2,15 +2,14 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 {
     "name": "Hr expense sheet",
-    "version": "19.0.1.0.4",
+    "version": "20.0.1.0.0",
     "author": "Odoo, Tecnativa, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/hr-expense",
     "license": "AGPL-3",
     "category": "Human Resources/Expenses",
     "depends": ["hr_expense"],
     "data": [
-        "security/ir.model.access.csv",
-        "security/ir_rule.xml",
+        "security/ir.access.csv",
         "data/mail_activity_type_data.xml",
         "data/mail_message_subtype_data.xml",
         "report/hr_expense_report.xml",

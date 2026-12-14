@@ -171,9 +171,9 @@
                         <button
                             name="action_open_account_moves"
                             class="oe_stat_button"
-                            icon="fa-bars"
+                            icon="menu"
                             type="object"
-                            invisible="not account_move_ids"
+                            invisible="not account_move_ids or payment_mode == 'company_account'"
                             groups="account.group_account_invoice"
                         >
                             <div class="o_stat_info">
@@ -182,9 +182,22 @@
                             </div>
                         </button>
                         <button
+                            name="action_open_account_payments"
+                            class="oe_stat_button"
+                            icon="menu"
+                            type="object"
+                            invisible="not nb_account_payment"
+                            groups="account.group_account_invoice"
+                        >
+                            <div class="o_stat_info">
+                                <field name="nb_account_payment" class="o_stat_value" />
+                                <span class="o_stat_text">Payment</span>
+                            </div>
+                        </button>
+                        <button
                             name="action_open_expense_view"
                             class="oe_stat_button"
-                            icon="fa-file-text-o"
+                            icon="article"
                             type="object"
                             invisible="nb_expense == 0"
                         >
@@ -315,7 +328,7 @@
                                     <button
                                         name="action_get_attachment_view"
                                         type="object"
-                                        icon="fa-paperclip"
+                                        icon="attach_file"
                                         aria-label="View Attachments"
                                         title="View Attachments"
                                         class="float-end pe-0"
@@ -592,7 +605,7 @@
                         name="state"
                         expand="1"
                         select="multi"
-                        icon="fa-check-square-o"
+                        icon="check_box"
                         enable_counters="1"
                     />
                     <field
@@ -600,12 +613,14 @@
                         limit="20"
                         hierarchize="0"
                         select="one"
-                        icon="fa-users"
+                        icon="group"
+                        icon_class="oi-filled"
                     />
                     <field
                         name="company_id"
                         expand="1"
-                        icon="fa-building"
+                        icon="business"
+                        icon_class="oi-filled"
                         groups="base.group_multi_company"
                     />
                 </searchpanel>

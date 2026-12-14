@@ -28,17 +28,11 @@
             <xpath expr="(//button[@name='action_approve'])[1]" position="attributes">
                 <attribute name="invisible" add="sheet_id" separator=" or " />
             </xpath>
-            <xpath expr="(//button[@name='action_post'])[1]" position="attributes">
-                <attribute name="invisible" add="sheet_id" separator=" or " />
-            </xpath>
             <xpath expr="(//button[@name='action_submit'])[2]" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
             <xpath expr="(//button[@name='action_approve'])[2]" position="attributes">
                 <attribute name="invisible">1</attribute>
-            </xpath>
-            <xpath expr="(//button[@name='action_post'])[2]" position="attributes">
-                <attribute name="invisible" add="sheet_id" separator=" or " />
             </xpath>
             <button name="action_refuse" position="attributes">
                 <attribute name="invisible" add="sheet_id" separator=" or " />
@@ -49,9 +43,12 @@
             <xpath expr="(//button[@name='action_reset'])[2]" position="attributes">
                 <attribute name="invisible" add="sheet_id" separator=" or " />
             </xpath>
-            <field name="manager_id" position="attributes">
+            <xpath expr="(//field[@name='manager_id'])[1]" position="attributes">
                 <attribute name="invisible">1</attribute>
-            </field>
+            </xpath>
+            <xpath expr="(//field[@name='manager_id'])[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
             <xpath expr="(//button[@name='action_split_wizard'])[1]" position="before">
                 <button
                     name="action_submit_expenses"

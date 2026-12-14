@@ -1,6 +1,5 @@
 # Copyright 2026 Tecnativa - Víctor Martínez
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
-import base64
 from datetime import date
 
 from freezegun import freeze_time
@@ -517,19 +516,19 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
                 [
                     {
                         "name": "test_file_1.txt",
-                        "datas": base64.b64encode(b"content"),
+                        "raw": b"content",
                         "res_id": expense_1.id,
                         "res_model": "hr.expense",
                     },
                     {
                         "name": "test_file_2.txt",
-                        "datas": base64.b64encode(b"other content"),
+                        "raw": b"other content",
                         "res_id": expense_2.id,
                         "res_model": "hr.expense",
                     },
                     {
                         "name": "test_file_3.txt",
-                        "datas": base64.b64encode(b"different content"),
+                        "raw": b"different content",
                         "res_id": expense_3.id,
                         "res_model": "hr.expense",
                     },
@@ -549,7 +548,7 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
                 self.env["ir.attachment"].create(
                     {
                         "name": "test_file_4.txt",
-                        "datas": base64.b64encode(b"yet another different content"),
+                        "raw": b"yet another different content",
                         "res_id": sheet.id,
                         "res_model": "hr.expense.sheet",
                     }
@@ -563,7 +562,7 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
             self.env["ir.attachment"].create(
                 {
                     "name": "test_file_1.txt",
-                    "datas": base64.b64encode(b"content"),
+                    "raw": b"content",
                     "res_id": expense_1.id,
                     "res_model": "hr.expense",
                 }
@@ -931,3 +930,92 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
         sheet.action_submit()
         self.assertEqual(sheet.manager_id, manager)
         self.assertEqual(sheet.activity_ids.user_id, manager)
+
+    def test_smart_buttons_entries_and_payments(self):
+        own_sheet = self.create_expense_report()
+        company_sheet = self.create_expense_report(
+            {
+                "expense_line_ids": [
+                    Command.create(
+                        {
+                            "name": "company expense",
+                            "employee_id": self.expense_employee.id,
+                            "product_id": self.product_c.id,
+                            "total_amount_currency": 500.0,
+                            "payment_mode": "company_account",
+                        }
+                    )
+                ],
+            }
+        )
+        sheets = own_sheet | company_sheet
+        sheets.action_submit()
+        sheets.action_approve()
+        self.assertRecordValues(
+            sheets,
+            [
+                {"nb_account_move": 1, "nb_account_payment": 0},
+                {"nb_account_move": 1, "nb_account_payment": 1},
+            ],
+        )
+        self.assertEqual(
+            own_sheet.action_open_account_moves()["res_model"], "account.move"
+        )
+        self.assertEqual(
+            company_sheet.action_open_account_payments()["res_model"], "account.payment"
+        )
+
+    def test_payment_state_employee_expense_with_linked_bill(self):
+        """An employee reports an expense whose vendor bill is sent separately.
+        Once the accountant posts the report, the report shows the reimbursement
+        as paid like its expense, and stays paid once the bank line is matched."""
+        vendor = self.env["res.partner"].create({"name": "Linked bill vendor"})
+        sheet = self.create_expense_report(
+            {
+                "expense_line_ids": [
+                    Command.create(
+                        {
+                            "name": "Expense with linked bill",
+                            "employee_id": self.expense_employee.id,
+                            "product_id": self.product_c.id,
+                            "total_amount_currency": 100.0,
+                            "payment_mode": "own_account",
+                            "has_existing_bill": True,
+                            "vendor_id": vendor.id,
+                        }
+                    )
+                ],
+            }
+        )
+        expense = sheet.expense_line_ids
+        sheet.action_submit()
+        sheet.action_approve()
+        self.assertEqual(sheet.payment_state, "not_paid")
+
+        sheet.action_post()
+        in_payment_state = self.env["account.move"]._get_invoice_in_payment_state()
+        self.assertEqual(expense.state, in_payment_state)
+        self.assertEqual(sheet.state, in_payment_state)
+        self.assertEqual(sheet.payment_state, in_payment_state)
+
+        payment_entry = expense.account_move_id
+        bank_line = self.env["account.bank.statement.line"].create(
+            {
+                "date": fields.Date.today(),
+                "journal_id": self.company_data["default_journal_bank"].id,
+                "payment_ref": "Reimbursement",
+                "partner_id": self.expense_employee.work_contact_id.id,
+                "amount": -100.0,
+            }
+        )
+        bank_aml = bank_line.move_id.line_ids.filtered(
+            lambda line: line.account_id.account_type == "asset_current"
+        )
+        payment_aml = payment_entry.line_ids.filtered(
+            lambda line: line.account_id.account_type == "asset_current"
+        )
+        bank_aml.account_id = payment_aml.account_id
+        (bank_aml + payment_aml).reconcile()
+        self.assertEqual(expense.state, "paid")
+        self.assertEqual(sheet.state, "paid")
+        self.assertEqual(sheet.payment_state, "paid")

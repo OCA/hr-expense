@@ -1,11 +1,12 @@
 import {ExpenseListController} from "@hr_expense/views/list";
-import {getExpenseReportControllerPatch} from "./expense_report_patch.esm";
 import {ListController} from "@web/views/list/list_controller";
 import {ListRenderer} from "@web/views/list/list_renderer";
+import {getExpenseReportControllerPatch} from "./expense_report_patch.esm";
 import {listView} from "@web/views/list/list_view";
 import {onWillStart} from "@odoo/owl";
 import {patch} from "@web/core/utils/patch";
 import {registry} from "@web/core/registry";
+import {render} from "@web/owl2/utils";
 import {useService} from "@web/core/utils/hooks";
 import {user} from "@web/core/user";
 
@@ -58,7 +59,7 @@ export class ExpenseSheetListController extends ListController {
                         return;
                     }
                     await this.model.root.load();
-                    this.render(true);
+                    render(this, true);
                 },
             });
         }

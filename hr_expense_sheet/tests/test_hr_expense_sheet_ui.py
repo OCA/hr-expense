@@ -79,3 +79,20 @@ class TestHrExpenseSheetUi(TestHrExpenseSheetCommon, HttpCase):
             login="test-expense",
         )
         self.assertRecordValues(expense_sheet, [{"state": "submitted"}])
+
+    def test_expense_kanban_view(self):
+        self.create_expenses({"name": "expense_for_report"})
+        self.start_tour(
+            "/odoo/expenses?view_type=kanban",
+            "hr_expense_sheet_kanban_tour",
+            login=self.expense_user_employee.login,
+        )
+
+    def test_create_report_from_expense_list(self):
+        expense = self.create_expenses({"name": "expense_for_report"})
+        self.start_tour(
+            "/odoo/expenses",
+            "hr_expense_sheet_create_report_tour",
+            login=self.expense_user_employee.login,
+        )
+        self.assertTrue(expense.sheet_id)

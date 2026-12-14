@@ -2,7 +2,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import float_round
 
 
 class HrExpense(models.Model):
@@ -44,14 +43,13 @@ class HrExpense(models.Model):
         for expense in self.filtered(lambda x: x.sheet_id):
             expense.approval_date = expense.sheet_id.approval_date
 
-    @api.depends("sheet_id.journal_id", "payment_method_line_id.journal_id")
+    @api.depends("sheet_id.journal_id")
     def _compute_journal_id(self):
-        for expense in self:
-            expense.journal_id = (
-                expense.sheet_id.journal_id
-                if expense.sheet_id
-                else expense.payment_method_line_id.journal_id
-            )
+        _self = self.filtered(lambda x: x.sheet_id)
+        res = super(HrExpense, (self - _self))._compute_journal_id()
+        for expense in _self:
+            expense.journal_id = expense.sheet_id.journal_id
+        return res
 
     @api.depends("sheet_id.payment_method_line_id")
     def _compute_payment_method_line_id(self):
@@ -249,10 +247,7 @@ class HrExpense(models.Model):
                     or expense.company_currency_id.is_zero(expense.total_amount)
                     or (
                         expense.product_id
-                        and not float_round(
-                            expense.quantity,
-                            precision_rounding=expense.product_uom_id.rounding,
-                        )
+                        and expense.product_uom_id.is_zero(expense.quantity)
                     )
                 )
             )
@@ -273,6 +268,37 @@ class HrExpense(models.Model):
         vals["expense_sheet_id"] = self.sheet_id.id
         return vals
 
+    def _prepare_receipts_vals(self):
+        # One receipt per expense report, not per employee
+        vals_list = []
+        for expenses in self.grouped("sheet_id").values():
+            vals_list += super(HrExpense, expenses)._prepare_receipts_vals()
+        return vals_list
+
+    def _get_sheet_state(self):
+        # 20.0 creates the draft entry on approval and keeps employee-paid
+        # expenses approved once posted: map to the report's states.
+        self.ensure_one()
+        move_state = self.account_move_id.state
+        if move_state == "draft":
+            return "approved"
+        if self.state == "approved" and move_state == "posted":
+            return "posted"
+        return self.state
+
+    def _get_sheet_payment_state(self):
+        # A linked-bill expense paid by the employee uses a payment entry whose
+        # payment_state stays 'not_paid': follow the payment, as core state does.
+        self.ensure_one()
+        move = self.account_move_id
+        if move.state != "posted":
+            return "not_paid"
+        if self.payment_mode == "own_account" and self.has_existing_bill:
+            if move.origin_payment_id.state == "reconciled":
+                return "paid"
+            return self.env["account.move"]._get_invoice_in_payment_state()
+        return move.payment_state
+
     def action_get_attachment_view(self):
         self.ensure_one()
         res = self.env["ir.actions.act_window"]._for_xml_id("base.action_attachment")
@@ -291,14 +317,13 @@ class HrExpense(models.Model):
         return res
 
     def update_activities_and_mails(self):
-        # We're not calling the super on purpose because we'll be tracking everything
-        # in the expense sheet.
-        self = self.filtered(lambda x: not x.sheet_id)
-        return super().update_activities_and_mails()
+        # Expenses linked to a sheet are tracked in the expense sheet.
+        expenses = self.filtered(lambda x: not x.sheet_id)
+        return super(HrExpense, expenses).update_activities_and_mails()
 
-    def _track_subtype(self, init_values):
+    def _track_log_get_default_subtype(self, track_init_values):
         # We're not calling the super on purpose because we'll be tracking everything
         # in the expense sheet.
-        if "state" in init_values:
-            return False
-        return super()._track_subtype(init_values)
+        if "state" in track_init_values:
+            return self.env["mail.message.subtype"]
+        return super()._track_log_get_default_subtype(track_init_values)

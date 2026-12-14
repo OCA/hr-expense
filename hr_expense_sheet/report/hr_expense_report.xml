@@ -164,7 +164,6 @@
         <field name="model">hr.expense.sheet</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">hr_expense_sheet.report_expense_sheet</field>
-        <field name="report_file">hr_expense_sheet.report_expense_sheet</field>
         <field
             name="print_report_name"
         >'Expenses - %s - %s' % (object.employee_id.name, (object.name).replace('/', ''))</field>
