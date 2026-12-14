@@ -199,9 +199,11 @@ class HrExpenseSheet(models.Model):
     )
     # === Account fields === #
     payment_state = fields.Selection(
-        selection=lambda self: self.env["account.move"]
-        ._fields["payment_state"]
-        ._description_selection(self.env),
+        selection=lambda self: (
+            self.env["account.move"]
+            ._fields["payment_state"]
+            ._description_selection(self.env)
+        ),
         string="Payment Status",
         compute="_compute_payment_state",
         store=True,
@@ -338,9 +340,7 @@ class HrExpenseSheet(models.Model):
     def _compute_state(self):
         for sheet in self:
             expenses = sheet.expense_line_ids
-            if not expenses:
-                sheet.state = "draft"
-            elif all(expense.state == "draft" for expense in expenses):
+            if not expenses or all(expense.state == "draft" for expense in expenses):
                 sheet.state = "draft"
             elif all(expense.state == "submitted" for expense in expenses):
                 sheet.state = "submitted"

@@ -578,8 +578,10 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
             expense_3.unlink()
             assert_attachments_are_synced(sheet, sheet_attachment, sheet_has_attachment)
             sheet.attachment_ids.filtered(
-                lambda att, sheet=sheet: att.checksum
-                in sheet.expense_line_ids.attachment_ids.mapped("checksum")
+                lambda att, sheet=sheet: (
+                    att.checksum
+                    in sheet.expense_line_ids.attachment_ids.mapped("checksum")
+                )
             ).unlink()
             assert_attachments_are_synced(sheet, sheet_attachment, sheet_has_attachment)
 

@@ -214,9 +214,11 @@ class HrExpense(models.Model):
         # if there ere no records selected, then select all draft expenses for the user
         if self:
             expenses = self.filtered(
-                lambda expense: expense.state == "draft"
-                and not expense.sheet_id
-                and expense.is_editable
+                lambda expense: (
+                    expense.state == "draft"
+                    and not expense.sheet_id
+                    and expense.is_editable
+                )
             )
         else:
             expenses = (
@@ -241,14 +243,16 @@ class HrExpense(models.Model):
         # If there is an expense with total_amount == 0, it means that expense has
         # not been processed by OCR yet
         expenses_with_amount = self.filtered(
-            lambda expense: not (
-                expense.currency_id.is_zero(expense.total_amount_currency)
-                or expense.company_currency_id.is_zero(expense.total_amount)
-                or (
-                    expense.product_id
-                    and not float_round(
-                        expense.quantity,
-                        precision_rounding=expense.product_uom_id.rounding,
+            lambda expense: (
+                not (
+                    expense.currency_id.is_zero(expense.total_amount_currency)
+                    or expense.company_currency_id.is_zero(expense.total_amount)
+                    or (
+                        expense.product_id
+                        and not float_round(
+                            expense.quantity,
+                            precision_rounding=expense.product_uom_id.rounding,
+                        )
                     )
                 )
             )
