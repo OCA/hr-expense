@@ -6,162 +6,202 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__base_amount_currency
+#, fuzzy
 msgid "Base Amount (Tax Excl.)"
-msgstr ""
+msgstr "Importe base (sen impostos)"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: hr_expense_tax_distribution
 #: model_terms:ir.ui.view,arch_db:hr_expense_tax_distribution.hr_expense_view_form_tax_distribution
+#, fuzzy
 msgid ""
 "Distribute the expense total across the applicable tax rates.\n"
 "                        The sum of the \"Total (Tax Incl.)\" column must equal the\n"
 "                        expense total."
 msgstr ""
+"Distribúa o importe total do gasto entre os tipos de imposto aplicables.\n"
+"                        A suma da columna \"Total (con impostos)\" debe ser "
+"igual ao\n"
+"                        importe total do gasto."
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model,name:hr_expense_tax_distribution.model_hr_expense
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__expense_id
+#, fuzzy
 msgid "Expense"
-msgstr ""
+msgstr "Gasto"
 
 #. module: hr_expense_tax_distribution
 #. odoo-python
 #: code:addons/hr_expense_tax_distribution/models/hr_expense.py:0
+#, fuzzy
 msgid ""
 "Expense \"%(name)s\" has tax distribution lines with a zero base amount. "
 "Please fill in all base amounts before submitting."
 msgstr ""
+"O gasto \"%(name)s\" ten liñas de distribución de impostos cun importe base "
+"cero. Encha todos os importes base antes de enviar."
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model,name:hr_expense_tax_distribution.model_hr_expense_sheet
+#, fuzzy
 msgid "Expense Report"
-msgstr ""
+msgstr "Informe de gastos"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model,name:hr_expense_tax_distribution.model_hr_expense_tax_line
+#, fuzzy
 msgid "Expense Tax Distribution Line"
-msgstr ""
+msgstr "Liña de distribución de impostos do gasto"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense__has_tax_distribution
+#, fuzzy
 msgid "Has Tax Distribution"
-msgstr ""
+msgstr "Ten distribución de impostos"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__tax_amount_currency
+#, fuzzy
 msgid "Tax Amount"
-msgstr ""
+msgstr "Cota"
 
 #. module: hr_expense_tax_distribution
 #: model_terms:ir.ui.view,arch_db:hr_expense_tax_distribution.hr_expense_view_form_tax_distribution
+#, fuzzy
 msgid "Tax Distribution"
-msgstr ""
+msgstr "Distribución de impostos"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense__tax_line_ids
+#, fuzzy
 msgid "Tax Distribution Lines"
-msgstr ""
+msgstr "Liñas de distribución de impostos"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense__tax_amount
+#, fuzzy
 msgid "Tax amount"
-msgstr ""
+msgstr "Importe de impostos"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense__tax_amount_currency
+#, fuzzy
 msgid "Tax amount in Currency"
-msgstr ""
+msgstr "Importe de impostos na moeda"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,help:hr_expense_tax_distribution.field_hr_expense__tax_amount
+#, fuzzy
 msgid "Tax amount in company currency"
-msgstr ""
+msgstr "Importe de impostos na moeda da empresa"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,help:hr_expense_tax_distribution.field_hr_expense__tax_amount_currency
+#, fuzzy
 msgid "Tax amount in currency"
-msgstr ""
+msgstr "Importe de impostos na moeda"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__tax_ids
+#, fuzzy
 msgid "Taxes"
-msgstr ""
+msgstr "Impostos"
 
 #. module: hr_expense_tax_distribution
 #. odoo-python
 #: code:addons/hr_expense_tax_distribution/models/hr_expense_tax_line.py:0
+#, fuzzy
 msgid "The base amount on a tax distribution line cannot be negative."
 msgstr ""
+"O importe base dunha liña de distribución de impostos non pode ser negativo."
 
 #. module: hr_expense_tax_distribution
 #. odoo-python
 #: code:addons/hr_expense_tax_distribution/models/hr_expense.py:0
+#, fuzzy
 msgid ""
 "The sum of tax distribution line totals (%(distributed)s) does not match the"
 " expense total amount (%(total)s) on expense \"%(name)s\". Please adjust the"
 " base amounts so that the totals match."
 msgstr ""
+"A suma dos totais das liñas de distribución de impostos (%(distributed)s) "
+"non coincide co importe total do gasto (%(total)s) no gasto \"%(name)s\". "
+"Axuste as cantidades base para que os totais coincidan."
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense_tax_line__total_amount_currency
+#, fuzzy
 msgid "Total (Tax Incl.)"
-msgstr ""
+msgstr "Total (IVE incluído)"
 
 #. module: hr_expense_tax_distribution
 #: model:ir.model.fields,field_description:hr_expense_tax_distribution.field_hr_expense__untaxed_amount_currency
+#, fuzzy
 msgid "Total Untaxed Amount In Currency"
-msgstr ""
+msgstr "Importe base total na moeda"
