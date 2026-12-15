@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
@@ -23,182 +25,216 @@ msgstr ""
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/account_move.py:0
+#, fuzzy
 msgid "%s is not a petty cash holder"
-msgstr ""
+msgstr "%s non é titular dunha caixa pequena"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Transactions</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Transaccións</span>"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__account_id
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/account_move.py:0
+#, fuzzy
 msgid "Account on invoice line should be {name}."
-msgstr ""
+msgstr "A conta na liña da factura debe ser {name}."
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_form
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__petty_cash_balance
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__balance
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_list
+#, fuzzy
 msgid "Balance"
-msgstr ""
+msgstr "Saldo"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__company_id
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__company_id
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_search
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.actions.act_window,help:hr_expense_petty_cash.action_petty_cash
+#, fuzzy
 msgid "Create a new petty cash holder"
-msgstr ""
+msgstr "Crear un novo titular de caixa pequena"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__credit
+#, fuzzy
 msgid "Credit"
-msgstr ""
+msgstr "Haber"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__date
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__debit
+#, fuzzy
 msgid "Debit"
-msgstr ""
+msgstr "Debe"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__display_name
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__move_id
+#, fuzzy
 msgid "Document"
-msgstr ""
+msgstr "Documento"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model,name:hr_expense_petty_cash.model_hr_expense
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__expense_id
 #: model:ir.model.fields.selection,name:hr_expense_petty_cash.selection__petty_cash_transaction__source__expense
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
+#, fuzzy
 msgid "Expense"
-msgstr ""
+msgstr "Gasto"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model,name:hr_expense_petty_cash.model_hr_expense_sheet
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__sheet_id
+#, fuzzy
 msgid "Expense Report"
-msgstr ""
+msgstr "Informe de gastos"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_search
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__id
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__journal_id
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_search
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model,name:hr_expense_petty_cash.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense_sheet.py:0
+#, fuzzy
 msgid "Journal entries"
-msgstr ""
+msgstr "Asentos contables"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_list
+#, fuzzy
 msgid "Limit"
-msgstr ""
+msgstr "Límite"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__petty_cash_limit
+#, fuzzy
 msgid "Max Limit"
-msgstr ""
+msgstr "Límite máximo"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense_sheet.py:0
+#, fuzzy
 msgid ""
 "Not enough money in petty cash holder.\n"
 "You are requesting {amount_company}{symbol}, but the balance is {balance}{symbol}."
 msgstr ""
+"Non hai diñeiro suficiente na caixa pequena.\n"
+"Está solicitando {amount_company}{symbol}, pero o saldo é {balance}{symbol}."
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_hr_expense__payment_mode
+#, fuzzy
 msgid "Paid By"
-msgstr ""
+msgstr "Pagado por"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: hr_expense_petty_cash
 #: model:ir.actions.act_window,name:hr_expense_petty_cash.action_petty_cash
@@ -211,14 +247,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.hr_expense_view_search_inherit
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_form
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_search
+#, fuzzy
 msgid "Petty Cash"
-msgstr ""
+msgstr "Caixa pequena"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__account_id
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_search
+#, fuzzy
 msgid "Petty Cash Account"
-msgstr ""
+msgstr "Conta de caixa pequena"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__partner_id
@@ -226,118 +264,141 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.hr_expense_sheet_view_search_inherit
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.hr_expense_view_search_inherit
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_search
+#, fuzzy
 msgid "Petty Cash Holder"
-msgstr ""
+msgstr "Titular da caixa pequena"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.constraint,message:hr_expense_petty_cash.constraint_petty_cash_partner_uniq
+#, fuzzy
 msgid "Petty Cash Holder must be unique!"
-msgstr ""
+msgstr "O titular da caixa pequena debe ser único!"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model,name:hr_expense_petty_cash.model_petty_cash_transaction
+#, fuzzy
 msgid "Petty Cash Transaction"
-msgstr ""
+msgstr "Transacción de caixa pequena"
 
 #. module: hr_expense_petty_cash
 #: model:ir.actions.act_window,name:hr_expense_petty_cash.action_petty_cash_transaction
+#, fuzzy
 msgid "Petty Cash Transactions"
-msgstr ""
+msgstr "Transaccións de caixa pequena"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/account_move.py:0
+#, fuzzy
 msgid ""
 "Petty Cash balance is {balance} {symbol}.\n"
 "Max amount to add is {max_amount} {symbol}."
 msgstr ""
+"O saldo da caixa pequena é {balance} {symbol}.\n"
+"O importe máximo que se pode engadir é {max_amount} {symbol}."
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_hr_expense__petty_cash_id
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_hr_expense_sheet__petty_cash_id
+#, fuzzy
 msgid "Petty cash holder"
-msgstr ""
+msgstr "Titular de caixa pequena"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/account_move.py:0
+#, fuzzy
 msgid "Please check Petty Cash on {name}."
-msgstr ""
+msgstr "Comprobe a caixa pequena en {name}."
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/account_move.py:0
+#, fuzzy
 msgid "Please select petty cash holder"
-msgstr ""
+msgstr "Seleccione o titular da caixa pequena"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields.selection,name:hr_expense_petty_cash.selection__petty_cash_transaction__source__refill
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
+#, fuzzy
 msgid "Refill"
-msgstr ""
+msgstr "Recarga"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash_transaction__source
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
+#, fuzzy
 msgid "Source"
-msgstr ""
+msgstr "Orixe"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_list
+#, fuzzy
 msgid "Total In"
-msgstr ""
+msgstr "Total de entrada"
 
 #. module: hr_expense_petty_cash
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_list
+#, fuzzy
 msgid "Total Out"
-msgstr ""
+msgstr "Total de saída"
 
 #. module: hr_expense_petty_cash
 #: model:ir.model.fields,field_description:hr_expense_petty_cash.field_petty_cash__transaction_count
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_list
 #: model_terms:ir.ui.view,arch_db:hr_expense_petty_cash.view_petty_cash_transaction_search
+#, fuzzy
 msgid "Transactions"
-msgstr ""
+msgstr "Transaccións"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense.py:0
+#, fuzzy
 msgid "You can not create report without category."
-msgstr ""
+msgstr "Non pode crear un informe sen categoría."
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense.py:0
 #: code:addons/hr_expense_petty_cash/models/hr_expense_sheet.py:0
+#, fuzzy
 msgid "You cannot create report from many petty cash holders."
 msgstr ""
+"Non pode crear un informe a partir de varios titulares de caixa pequena."
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense.py:0
+#, fuzzy
 msgid "You cannot report expenses for different companies in the same report."
-msgstr ""
+msgstr "Non pode incluír gastos de diferentes empresas no mesmo informe."
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense.py:0
+#, fuzzy
 msgid "You cannot report expenses for different employees in the same report."
-msgstr ""
+msgstr "Non pode informar dos gastos de diferentes empregados no mesmo informe."
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense.py:0
+#, fuzzy
 msgid "You cannot report the expenses without amount!"
-msgstr ""
+msgstr "Non pode informar dos gastos sen un importe!"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/hr_expense.py:0
+#, fuzzy
 msgid "You cannot report twice the same line!"
-msgstr ""
+msgstr "Non pode incluír dúas veces a mesma liña!"
 
 #. module: hr_expense_petty_cash
 #. odoo-python
 #: code:addons/hr_expense_petty_cash/models/account_move.py:0
+#, fuzzy
 msgid "{name} with petty cash checked must contain only 1 line."
-msgstr ""
+msgstr "{name} coa caixa pequena marcada debe conter só 1 liña."
