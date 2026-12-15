@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="hr_expense.KanbanView.Buttons" t-inherit-mode="extension">
+        <xpath expr="//input[@name='ufile']" position="before">
+            <t t-call="hr_expense_sheet.CreateReportButton" />
+        </xpath>
+    </t>
+</templates>
