@@ -1,7 +1,7 @@
 # Copyright 2024 Odoo Community Association (OCA)
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
+# ruff: noqa: DTZ001
 
-import base64
 import re
 from datetime import datetime
 
@@ -284,7 +284,7 @@ class TestHrTrip(TestExpenseCommon):
         self.assertEqual(trip.state, "done")
 
     def test_auto_approve_enabled(self):
-        self.env["ir.config_parameter"].set_param(
+        self.env["ir.config_parameter"].set_bool(
             "hr_expense_trip.require_approval", False
         )
         trip = self._create_employee_trip(
@@ -296,8 +296,8 @@ class TestHrTrip(TestExpenseCommon):
         self.assertEqual(trip.state, "receipts")
 
     def test_manual_approval_creates_activity_for_employee(self):
-        self.env["ir.config_parameter"].set_param(
-            "hr_expense_trip.require_approval", "True"
+        self.env["ir.config_parameter"].set_bool(
+            "hr_expense_trip.require_approval", True
         )
         trip = self._create_employee_trip(
             name="Manual Approve Trip",
@@ -320,8 +320,8 @@ class TestHrTrip(TestExpenseCommon):
         self.assertEqual(activity.summary, "Trip Approval Request")
 
     def test_manager_request_auto_approves_without_activity(self):
-        self.env["ir.config_parameter"].set_param(
-            "hr_expense_trip.require_approval", "True"
+        self.env["ir.config_parameter"].set_bool(
+            "hr_expense_trip.require_approval", True
         )
         trip = self._create_employee_trip(
             name="Manager Request Trip",
@@ -399,14 +399,16 @@ class TestHrTrip(TestExpenseCommon):
             end=datetime(2024, 12, 15),
         )
         self.assertNotEqual(self.user_manager.employee_id, self.employee_employee)
-        with Form(trip.with_user(self.user_manager)) as trip_form:
-            with trip_form.expense_ids.new() as expense_form:
-                self.assertEqual(expense_form.employee_id, self.employee_employee)
-                self.assertEqual(expense_form.trip_id, trip)
-                expense_form.name = "Preselected Taxi"
-                expense_form.product_id = self.product_c
-                expense_form.total_amount_currency = 35.0
-                expense_form.date = datetime(2024, 12, 5).date()
+        with (
+            Form(trip.with_user(self.user_manager)) as trip_form,
+            trip_form.expense_ids.new() as expense_form,
+        ):
+            self.assertEqual(expense_form.employee_id, self.employee_employee)
+            self.assertEqual(expense_form.trip_id, trip)
+            expense_form.name = "Preselected Taxi"
+            expense_form.product_id = self.product_c
+            expense_form.total_amount_currency = 35.0
+            expense_form.date = datetime(2024, 12, 5).date()
         expense = trip.expense_ids
         self.assertEqual(expense.name, "Preselected Taxi")
         self.assertEqual(expense.trip_id, trip)
@@ -564,24 +566,54 @@ class TestHrTrip(TestExpenseCommon):
         )
         self.assertEqual(copy.state, "draft")
 
-    def test_expense_posting_blocked_when_trip_not_done(self):
-        """Expense posting should be blocked if trip is not in done state."""
-        trip = self._create_employee_trip(name="Posting Block Trip")
-        trip.sudo().write({"state": "request"})
-
-        expense = self.env["hr.expense"].create(
+    def test_approval_creates_no_move_for_trip_expense(self):
+        """Approving a trip expense creates no journal entry: the trip creates
+        them with "Create Journal Entry"."""
+        trip = self._create_employee_trip(name="Approval Trip")
+        expense = self.create_expenses(
             {
                 "name": "Taxi to Airport",
-                "employee_id": self.employee_employee.id,
                 "date": datetime(2024, 8, 5),
-                "total_amount": 50.0,
                 "trip_id": trip.id,
             }
         )
+        expense.action_approve()
+        self.assertEqual(expense.state, "approved")
+        self.assertFalse(expense.account_move_id)
 
-        # Attempt to post should fail with UserError
-        with self.assertRaises(UserError):
-            expense.action_post()
+    def test_approval_creates_move_without_trip(self):
+        """Expenses without a trip keep the standard flow: approving creates the
+        journal entry."""
+        expense = self.create_expenses(
+            {"name": "Standalone Expense", "date": datetime(2024, 8, 7)}
+        )
+        expense.action_approve()
+        self.assertTrue(expense.account_move_id)
+
+    def test_expense_leaving_trip_gets_its_entry(self):
+        """An approved expense taken out of its trip before the trip is done is
+        accounted like an expense without trip."""
+        trip = self._create_employee_trip(name="Wrong Trip")
+        expense = self.create_expenses(
+            {"name": "Taxi", "date": datetime(2024, 8, 2), "trip_id": trip.id}
+        )
+        expense.action_approve()
+        self.assertFalse(expense.account_move_id)
+        expense.trip_id = False
+        self.assertTrue(expense.account_move_id)
+        self.assertEqual(expense.account_move_id.ref, "Taxi")
+
+    def test_expenses_of_deleted_trip_get_their_entry(self):
+        """Deleting a trip accounts its approved expenses."""
+        trip = self._create_employee_trip(name="Deleted Trip")
+        expense = self.create_expenses(
+            {"name": "Hotel", "date": datetime(2024, 8, 2), "trip_id": trip.id}
+        )
+        expense.action_approve()
+        self.assertFalse(expense.account_move_id)
+        trip.with_user(self.user_manager).unlink()
+        self.assertFalse(expense.trip_id)
+        self.assertTrue(expense.account_move_id)
 
     def test_employee_cannot_change_when_expenses_exist(self):
         trip = self._create_employee_trip(name="Employee Lock Trip")
@@ -714,7 +746,7 @@ class TestHrTrip(TestExpenseCommon):
             {
                 "name": "receipt.pdf",
                 "type": "binary",
-                "datas": base64.b64encode(b"test data"),
+                "raw": b"test data",
                 "res_model": "hr.expense",
                 "res_id": expense.id,
                 "mimetype": "application/pdf",
@@ -825,7 +857,7 @@ class TestHrTrip(TestExpenseCommon):
             {
                 "name": "shared_receipt.pdf",
                 "type": "binary",
-                "datas": base64.b64encode(shared_content),
+                "raw": shared_content,
                 "res_model": "hr.trip",
                 "res_id": trip.id,
                 "mimetype": "application/pdf",
@@ -837,7 +869,7 @@ class TestHrTrip(TestExpenseCommon):
             {
                 "name": "shared_receipt.pdf",
                 "type": "binary",
-                "datas": base64.b64encode(shared_content),
+                "raw": shared_content,
                 "res_model": "hr.expense",
                 "res_id": expense.id,
                 "mimetype": "application/pdf",
@@ -888,6 +920,69 @@ class TestHrTrip(TestExpenseCommon):
         trip.expense_ids.with_user(self.user_manager).action_approve()
         self.assertEqual(set(trip.expense_ids.mapped("state")), {"approved"})
 
+    def test_trip_action_post_creates_one_receipt(self):
+        """The trip creates one receipt for its employee-paid expenses, with
+        the trip as reference."""
+        trip = self._create_employee_trip(name="Posting Allow Trip")
+        expenses = self.create_expenses(
+            [
+                {
+                    "name": "Taxi from Airport",
+                    "date": datetime(2024, 8, 2),
+                    "trip_id": trip.id,
+                },
+                {"name": "Hotel", "date": datetime(2024, 8, 3), "trip_id": trip.id},
+            ]
+        )
+        self._finish_trip_and_approve(trip)
+        self.assertFalse(expenses.account_move_id)
+        self.assertTrue(trip.can_create_bill)
+
+        trip.with_user(self.user_admin).action_post()
+        move = expenses.account_move_id
+        self.assertEqual(len(move), 1)
+        self.assertEqual(move.move_type, "in_receipt")
+        self.assertIn(trip.code, move.ref)
+        self.assertIn(trip.name, move.ref)
+        self.assertEqual(trip.with_user(self.user_admin).account_move_ids, move)
+        self.assertFalse(trip.can_create_bill)
+
+    def test_reopened_trip_creates_entries_of_new_expenses(self):
+        """Expenses added after "Add More Receipts" get their journal entry from
+        the trip as well, and the earlier entries are kept."""
+        trip = self._create_employee_trip(name="Reopened Trip")
+        flight = self.create_expenses(
+            {
+                "name": "Flight",
+                "date": datetime(2024, 8, 1),
+                "payment_mode": "company_account",
+                "trip_id": trip.id,
+            }
+        )
+        hotel = self.create_expenses(
+            {"name": "Hotel", "date": datetime(2024, 8, 2), "trip_id": trip.id}
+        )
+        self._finish_trip_and_approve(trip)
+        trip.with_user(self.user_admin).action_post()
+        first_moves = (flight | hotel).account_move_id
+        self.assertEqual(len(first_moves), 2)
+        self.assertFalse(trip.can_create_bill)
+
+        trip.with_user(self.user_employee).action_add_more_receipts()
+        taxi = self.create_expenses(
+            {"name": "Taxi", "date": datetime(2024, 8, 3), "trip_id": trip.id}
+        )
+        trip.with_user(self.user_employee).action_done()
+        taxi.with_user(self.user_manager).action_approve()
+        self.assertEqual(taxi.state, "approved")
+        self.assertTrue(trip.can_create_bill)
+
+        trip.with_user(self.user_admin).action_post()
+        self.assertTrue(taxi.account_move_id)
+        self.assertNotIn(taxi.account_move_id, first_moves)
+        self.assertEqual((flight | hotel).account_move_id, first_moves)
+        self.assertFalse(trip.can_create_bill)
+
     def test_post_receipt_ref_per_trip(self):
         """Employee-paid expenses posted together get one receipt per trip,
         whose reference names the trip; expenses without trip keep theirs."""
@@ -920,7 +1015,8 @@ class TestHrTrip(TestExpenseCommon):
         lunch.with_user(self.user_employee).action_submit()
         lunch.with_user(self.user_manager).action_approve()
 
-        self.post_expenses_with_wizard(flight | hotel | train | lunch)
+        for trip in (trip_a, trip_b):
+            trip.with_user(self.user_admin).action_post()
 
         self.assertEqual(flight.account_move_id, hotel.account_move_id)
         self.assertEqual(
@@ -942,6 +1038,41 @@ class TestHrTrip(TestExpenseCommon):
         self.env["res.config.settings"].create(
             {"hr_trip_require_approval": value}
         ).execute()
+
+    def test_employee_cannot_create_journal_entries(self):
+        """Creating the journal entries is reserved to the trip's approvers:
+        employees neither see the button nor may call it."""
+        trip = self._create_employee_trip(name="Employee Post Trip")
+        expense = self.create_expenses(
+            {"name": "Hotel", "date": datetime(2024, 8, 2), "trip_id": trip.id}
+        )
+        self._finish_trip_and_approve(trip)
+        self.assertTrue(trip.can_create_bill)
+
+        def form_buttons(user):
+            arch = (
+                self.env["hr.trip"]
+                .with_user(user)
+                .get_views([(False, "form")])["views"]["form"]["arch"]
+            )
+            return etree.fromstring(arch).xpath("//button[@name='action_post']")
+
+        self.assertFalse(form_buttons(self.user_employee))
+        self.assertTrue(form_buttons(self.user_manager))
+
+        with self.assertRaises(AccessError):
+            trip.with_user(self.user_employee).action_post()
+        self.assertFalse(expense.account_move_id)
+
+        # An approver without accounting rights
+        self.assertFalse(self.user_manager.has_group("account.group_account_invoice"))
+        trip.with_user(self.user_manager).action_post()
+        self.assertTrue(expense.account_move_id)
+        self.assertTrue(
+            expense.account_move_id.attachment_ids.filtered(
+                lambda a: "Trip Report" in a.name
+            )
+        )
 
     def test_employee_can_create_and_open_trip(self):
         """A plain employee without accounting rights can save and read a trip
@@ -1097,7 +1228,7 @@ class TestHrTrip(TestExpenseCommon):
         )
         self._finish_trip_and_approve(trip)
         self.assertEqual(trip.report_attachment_id.name, "Trip Report.pdf")
-        self.post_expenses_with_wizard(expense)
+        trip.with_user(self.user_admin).action_post()
         self.assertEqual(expense.account_move_id.ref, "(01.06.2025 - 02.06.2025)")
 
     def test_trip_display_name_with_code_and_name(self):
@@ -1273,8 +1404,9 @@ class TestHrTrip(TestExpenseCommon):
             }
         )
         self._finish_trip_and_approve(trip)
-        self.post_expenses_with_wizard(expense)
+        trip.with_user(self.user_admin).action_post()
         self.assertTrue(expense.account_move_id)
+        self.post_expenses(expense)
         self.assertEqual(trip.state, "done")
         return trip, expense
 
@@ -1307,6 +1439,19 @@ class TestHrTrip(TestExpenseCommon):
             trip.name = "Changed"
         with self.assertRaises(UserError):
             trip.unlink()
+
+    def test_reopened_paid_trip_with_new_expense_is_done(self):
+        """A paid trip reopened for a new expense is done, not paid, once marked
+        as done again: the new expense has no journal entry yet."""
+        trip, expense = self._create_posted_trip()
+        self.get_new_payment(expense, expense.total_amount)
+        self.assertEqual(trip.state, "paid")
+        trip.with_user(self.user_employee).action_add_more_receipts()
+        self.create_expenses(
+            {"name": "Late Taxi", "date": datetime(2024, 8, 3), "trip_id": trip.id}
+        )
+        trip.with_user(self.user_employee).action_done()
+        self.assertEqual(trip.state, "done")
 
     def test_open_trip_not_paid_by_payment(self):
         """Only done trips switch to paid, other states are kept."""

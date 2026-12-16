@@ -1,7 +1,6 @@
 # Copyright 2026 glueckkanja AG
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
 
-import base64
 import logging
 
 from odoo import api, fields, models
@@ -99,10 +98,15 @@ class HrTrip(models.Model):
             trip.state = state
 
     def _is_paid(self):
-        """Whether the trip has journal entries and all of them are paid."""
+        """Whether all expenses of the trip have a journal entry and all of
+        them are paid."""
         self.ensure_one()
-        moves = self.sudo().expense_ids.account_move_id
-        return bool(moves) and all(move.payment_state == "paid" for move in moves)
+        expenses = self.sudo().expense_ids
+        return (
+            bool(expenses)
+            and all(exp.account_move_id for exp in expenses)
+            and all(move.payment_state == "paid" for move in expenses.account_move_id)
+        )
 
     def _is_locked(self):
         """A done or paid trip can no longer be modified."""
@@ -172,13 +176,18 @@ class HrTrip(models.Model):
             else:
                 trip.can_edit_trip_info = True
 
-    @api.depends("state", "expense_ids", "expense_ids.state")
+    @api.depends(
+        "state", "expense_ids", "expense_ids.state", "expense_ids.account_move_id"
+    )
     def _compute_can_create_bill(self):
+        # Expenses added after "Add More Receipts" get their entry from the
+        # trip as well, so only those without entry are checked.
         for trip in self:
+            pending = trip.expense_ids.filtered(lambda exp: not exp.account_move_id)
             trip.can_create_bill = (
-                bool(trip.expense_ids)
+                bool(pending)
                 and trip.state == "done"
-                and all(exp.state == "approved" for exp in trip.expense_ids)
+                and all(exp.state == "approved" for exp in pending)
             )
 
     @api.depends("expense_ids.account_move_id")
@@ -238,7 +247,7 @@ class HrTrip(models.Model):
         require_approval = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("hr_expense_trip.require_approval")
+            .get_bool("hr_expense_trip.require_approval")
         )
         if not require_approval or self._is_user_trip_approver():
             self._set_state("receipts")
@@ -332,6 +341,17 @@ class HrTrip(models.Model):
                     )
                 )
 
+    def unlink(self):
+        # Approval created no journal entry for the approved expenses of the
+        # trip: once they no longer belong to it, they are accounted like
+        # expenses without trip.
+        expenses = self.expense_ids.filtered(
+            lambda exp: exp.state == "approved" and not exp.account_move_id
+        )
+        res = super().unlink()
+        expenses._create_move()
+        return res
+
     def write(self, vals):
         self._check_done_trips_locked(vals)
         if self.env.su:
@@ -413,7 +433,7 @@ class HrTrip(models.Model):
             "name": self.env._("%s - Trip Report.pdf", self.code)
             if self.code
             else self.env._("Trip Report.pdf"),
-            "datas": base64.b64encode(pdf_content),
+            "raw": pdf_content,
         }
         if attachment:
             attachment.write(vals)
@@ -508,23 +528,29 @@ class HrTrip(models.Model):
                     self.env["ir.attachment"].create(copy_data)
                     move_attachment_identities.add(att_identity)
 
-                except Exception as e:
+                except (UserError, OSError) as e:
                     # Log failure but continue with other attachments
                     _logger.warning(
                         f"Failed to copy attachment '{source_att.name}' "
-                        f"to account.move {move.id}: {str(e)}"
+                        f"to account.move {move.id}: {e!s}"
                     )
                     continue
 
     def action_post(self):
-        """Post approved expenses and attach trip-related attachments to resulting
-        moves.
+        """Create the journal entries of the trip's approved expenses and
+        attach the trip report and the trip and expense attachments to them.
 
-        For company-paid expenses, moves are created immediately and can be attached
-        synchronously.
-        For employee-paid expenses, attachment is deferred via wizard-side integration.
+        Approving a trip expense creates no journal entry (see
+        ``hr.expense._create_move``), so all expenses of the trip end up
+        together, in one receipt for those paid by the employee.
         """
         self.ensure_one()
+        if not self._is_user_trip_approver():
+            raise AccessError(
+                self.env._(
+                    "You are not allowed to create the journal entries of this trip."
+                )
+            )
         if not self.can_create_bill:
             raise AccessError(
                 self.env._("All expenses must be in approved state to create a bill.")
@@ -533,30 +559,16 @@ class HrTrip(models.Model):
         # Ensure trip PDF is created and attached to trip message thread
         self._ensure_trip_report_created()
 
-        # Filter approved expenses for posting
-        expenses = self.expense_ids.filtered(lambda e: e.state == "approved")
-        if not expenses:
-            return False
-
-        # Post expenses and gather resulting company-paid moves
-        posting_result = expenses.with_context(
-            trip_attachment_source_id=self.id
-        ).action_post()
-
-        # For company-paid expenses, moves exist immediately after posting
-        # Collect moves and attach trip + expense attachments
-        company_paid_moves = expenses.filtered(
-            lambda e: e.payment_mode == "company_account"
-        ).mapped("account_move_id")
-
-        if company_paid_moves:
-            # Gather all trip and expense attachments
-            source_attachments = self._gather_trip_attachments()
-            # Propagate to all company-paid moves
-            self._copy_attachments_to_moves(company_paid_moves, source_attachments)
-
-        # Return posting result (action dict for wizard, False/None otherwise)
-        return posting_result
+        expenses = self.expense_ids.filtered(
+            lambda e: e.state == "approved" and not e.account_move_id
+        )
+        expenses.with_context(hr_expense_trip_create_move=True)._create_move()
+        # Approvers may have no access to journal entries: like the entries
+        # themselves, their attachments are created as superuser.
+        trip_sudo = self.sudo()
+        trip_sudo._copy_attachments_to_moves(
+            expenses.sudo().account_move_id, trip_sudo._gather_trip_attachments()
+        )
 
     def _ensure_trip_report_created_to_moves(self, moves):
         """Deprecated: use _copy_attachments_to_moves instead.

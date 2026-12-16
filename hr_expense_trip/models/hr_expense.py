@@ -49,7 +49,14 @@ class HrExpense(models.Model):
             changed = self.filtered(lambda expense: expense.trip_id != new_trip)
             if changed:
                 self._check_trips_not_done(changed.trip_id | new_trip)
-        return super().write(vals)
+        res = super().write(vals)
+        if "trip_id" in vals and not vals["trip_id"]:
+            # Approval created no journal entry while the expense belonged to
+            # the trip, so it is created now.
+            self.filtered(
+                lambda e: e.state == "approved" and not e.account_move_id
+            )._create_move()
+        return res
 
     def action_add_existing_expenses(self):
         self.ensure_one()
@@ -63,20 +70,13 @@ class HrExpense(models.Model):
             "target": "new",
         }
 
-    def action_post(self):
-        # Check if any expense has a linked trip that is not in "done" state
-        for expense in self:
-            if expense.trip_id and expense.trip_id.state not in ("done", "paid"):
-                raise UserError(
-                    self.env._(
-                        "Cannot post expense '%(expense)s' because it is linked to "
-                        "trip '%(trip)s' which is not in 'Done' state. "
-                        "Please mark the trip as done first.",
-                        expense=expense.name,
-                        trip=expense.trip_id.display_name,
-                    )
-                )
-        return super().action_post()
+    def _create_move(self):
+        # Approval creates the journal entries, except for the expenses of a
+        # trip: those are created together from the trip ("Create Journal
+        # Entry"), once it is done.
+        if self.env.context.get("hr_expense_trip_create_move"):
+            return super()._create_move()
+        return super(HrExpense, self.filtered(lambda e: not e.trip_id))._create_move()
 
     def _prepare_trip_create_vals(self, employee, expenses):
         """Prepare values for creating a trip from selected expenses.
