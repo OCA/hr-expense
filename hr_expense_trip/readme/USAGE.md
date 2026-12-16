@@ -17,9 +17,10 @@
 6. When all expenses are complete, click *Mark as Done* to finalize the trip
    and attach the generated trip report in chatter. If you click
    *Add More Receipts* and mark the trip as done again, the report is updated.
-7. To create bills from approved expenses, click *Create Bill* (visible only
-   when trip is in state done all expenses are in approved state). This will 
-   post all expenses and attach the trip PDF to each resulting bill.
+7. To create the journal entries of the approved expenses, click *Create
+   Journal Entry* (visible only when the trip is done and all its expenses are
+   approved). This creates the entries and attaches the trip PDF to each of
+   them.
 8. Once all journal entries of the trip are paid, the trip moves to *Paid*.
    If a payment is removed again and a journal entry is no longer paid, the
    trip returns to *Done*.
@@ -48,18 +49,20 @@ Manager processing menu
 Managers can open *Expenses > Trip to Process* to review requested trips where
 they are responsible as manager.
 
-Create Bill feature
--------------------
+Create Journal Entry feature
+----------------------------
 
-The *Create Bill* button is automatically displayed when all expenses linked to
-the trip are in approved state and the trip is in state done. Clicking this button will:
+Approving an expense that is linked to a trip creates no journal entry, unlike
+other expenses. The trip creates them all together instead: the *Create
+Journal Entry* button is displayed when all expenses linked to the trip are
+approved and the trip is in state done. Clicking this button will:
 
-1. Post all approved expenses and create bills.
-2. Automatically attach the trip PDF report to each created bill in the chatter.
-3. Navigate to the created bill(s) for review.
+1. Create one draft receipt for the expenses paid by the employee, with the
+   trip as reference, and the entries of the expenses paid by the company.
+2. Attach the trip PDF report and the trip and expense attachments to each of
+   them.
 
-This streamlines the billing process by ensuring the trip documentation is
-automatically associated with the financial records.
+The accountant then posts the draft entries as usual.
 
 Configuration
 -------------

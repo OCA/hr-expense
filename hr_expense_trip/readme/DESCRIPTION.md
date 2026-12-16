@@ -12,4 +12,5 @@ Key features:
 - Role-based access for employees, approvers, and administrators.
 - Dedicated "Trip to Process" workspace for managers/approvers.
 - Generate and attach a trip PDF report when the trip is marked done.
-- Automatic bill creation from approved expenses with trip PDF attachment.
+- Journal entries created per trip from the approved expenses, with the trip
+  PDF attached.
