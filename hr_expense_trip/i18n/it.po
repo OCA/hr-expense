@@ -1,0 +1,719 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_expense_trip
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: it\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "%s - Trip Report.pdf"
+msgstr "%s - Resoconto trasferta.pdf"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "<span class=\"o_stat_text\">Journal Entry</span>"
+msgstr "<span class=\"o_stat_text\">Registrazione contabile</span>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "<span invisible=\"code\">/</span>"
+msgstr "<span invisible=\"code\">/</span>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>Cliente:</strong>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>Employee:</strong>"
+msgstr "<strong>Dipendente:</strong>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>End Date:</strong>"
+msgstr "<strong>Data fine:</strong>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>Start Date:</strong>"
+msgstr "<strong>Data inizio:</strong>"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_expense__trip_state
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__state
+msgid ""
+"A done trip becomes paid once all its journal entries are paid, and returns "
+"to done when one of them is no longer paid."
+msgstr ""
+"Una trasferta completata diventa pagata una volta che tutte le sue "
+"registrazioni contabili sono pagate, e torna a completata quando una di esse "
+"non è più pagata."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_needaction
+msgid "Action Needed"
+msgstr "Azione richiesta"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_ids
+msgid "Activities"
+msgstr "Attività"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decorazione eccezione attività"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_state
+msgid "Activity State"
+msgstr "Stato attività"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icona tipo attività"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Add More Receipts"
+msgstr "Aggiungi altre ricevute"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Add a note to the trip..."
+msgstr "Aggiungi una nota alla trasferta..."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_expense.py:0
+msgid "Add: Expenses"
+msgstr "Aggiungi: Spese"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "All expenses must be in approved state to create a bill."
+msgstr ""
+"Tutte le spese devono essere nello stato approvato per creare una fattura."
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Approve"
+msgstr "Approva"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "Approve Report"
+msgstr "Approva nota spese"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_attachment_count
+msgid "Attachment Count"
+msgstr "Conteggio allegati"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__can_create_bill
+msgid "Can Create Bill"
+msgstr "Può creare fattura"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__can_edit_trip_info
+msgid "Can Edit Trip Info"
+msgstr "Può modificare info trasferta"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_expense.py:0
+msgid ""
+"Cannot post expense '%(expense)s' because it is linked to trip '%(trip)s' "
+"which is not in 'Done' state. Please mark the trip as done first."
+msgstr ""
+"Impossibile contabilizzare la spesa '%(expense)s' perché è collegata alla "
+"trasferta '%(trip)s' che non è nello stato 'Completata'. Contrassegnare "
+"prima la trasferta come completata."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__code
+msgid "Code"
+msgstr "Codice"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__receipts
+msgid "Collect Receipts"
+msgstr "Raccogli ricevute"
+
+#. module: hr_expense_trip
+#: model:ir.model,name:hr_expense_trip.model_res_company
+msgid "Companies"
+msgstr "Aziende"
+
+#. module: hr_expense_trip
+#: model:ir.model,name:hr_expense_trip.model_res_config_settings
+msgid "Config Settings"
+msgstr "Impostazioni di configurazione"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Create Journal Entry"
+msgstr "Crea registrazione contabile"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "Create Report"
+msgstr "Crea nota spese"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/trip_list_buttons.xml:0
+msgid "Create Trip"
+msgstr "Crea trasferta"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__create_uid
+msgid "Created by"
+msgstr "Creato da"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__create_date
+msgid "Created on"
+msgstr "Creato il"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Date"
+msgstr "Data"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Description"
+msgstr "Descrizione"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense_post_wizard__display_name
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__display_name
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_company__display_name
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__done
+msgid "Done"
+msgstr "Completata"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__draft
+msgid "Draft"
+msgstr "Bozza"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__employee_id
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Employee"
+msgstr "Dipendente"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_end_date
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__end_date
+msgid "End Date"
+msgstr "Data fine"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "End date (%(end)s) must not be before start date (%(start)s)."
+msgstr ""
+"La data di fine (%(end)s) non può essere precedente alla data di inizio (%"
+"(start)s)."
+
+#. module: hr_expense_trip
+#: model:ir.model,name:hr_expense_trip.model_hr_expense
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__expense_ids
+msgid "Expense"
+msgstr "Spesa"
+
+#. module: hr_expense_trip
+#: model:ir.model,name:hr_expense_trip.model_hr_expense_post_wizard
+msgid "Expense Posting Wizard"
+msgstr "Procedura guidata contabilizzazione spese"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Expenses"
+msgstr "Spese"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_follower_ids
+msgid "Followers"
+msgstr "Chi segue"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Chi segue (Partner)"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icona Font Awesome es. fa-tasks"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/res_company.py:0
+#: model:ir.model,name:hr_expense_trip.model_hr_trip
+msgid "HR Trip"
+msgstr "Trasferta HR"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__has_message
+msgid "Has Message"
+msgstr "Ha messaggi"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__id
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense_post_wizard__id
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__id
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_company__id
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_exception_icon
+msgid "Icon"
+msgstr "Icona"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icona per indicare un'attività di eccezione."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Se selezionata, i nuovi messaggi richiedono attenzione."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Se selezionata, alcuni messaggi hanno un errore di consegna."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__note
+msgid ""
+"Internal note on the trip, printed below the expenses on the trip report."
+msgstr ""
+"Nota interna sulla trasferta, stampata sotto le spese nel resoconto "
+"trasferta."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_is_follower
+msgid "Is Follower"
+msgstr "Sta seguendo"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "John Doe"
+msgstr "John Doe"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__account_move_ids
+msgid "Journal Entries"
+msgstr "Registrazioni contabili"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__write_uid
+msgid "Last Updated by"
+msgstr "Ultimo aggiornamento di"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__write_date
+msgid "Last Updated on"
+msgstr "Ultimo aggiornamento il"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Allegato principale"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Mark as Done"
+msgstr "Segna come completata"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_has_error
+msgid "Message Delivery error"
+msgstr "Errore di consegna messaggio"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_ids
+msgid "Messages"
+msgstr "Messaggi"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Mitchell Admin"
+msgstr "Mitchell Admin"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Scadenza mia attività"
+
+#. module: hr_expense_trip
+#: model:ir.actions.act_window,name:hr_expense_trip.action_hr_trip_my
+#: model:ir.ui.menu,name:hr_expense_trip.menu_hr_trip_my
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "My Trips"
+msgstr "Le mie trasferte"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "New"
+msgstr "Nuovo"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Scadenza prossima attività"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_summary
+msgid "Next Activity Summary"
+msgstr "Riepilogo prossima attività"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo prossima attività"
+
+#. module: hr_expense_trip
+#: model_terms:ir.actions.act_window,help:hr_expense_trip.action_hr_trip_my
+msgid "No trips found. Let's create one!"
+msgstr "Nessuna trasferta trovata. Creiamone una!"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__note
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Note"
+msgstr "Nota"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Numero di azioni"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numero di errori"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Numero di messaggi che richiedono un'azione"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Numero di messaggi con errore di consegna"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid ""
+"Only managers and administrators can edit trip information after approval."
+msgstr ""
+"Solo i responsabili e gli amministratori possono modificare le informazioni "
+"della trasferta dopo l'approvazione."
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Open Trips"
+msgstr "Trasferte aperte"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__overlapping_trip_ids
+msgid "Other trips of the same employee that overlap this trip's period."
+msgstr ""
+"Altre trasferte dello stesso dipendente che si sovrappongono al periodo di "
+"questa trasferta."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__overlapping_trip_ids
+msgid "Overlapping Trips"
+msgstr "Trasferte sovrapposte"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__paid
+msgid "Paid"
+msgstr "Pagata"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__partner_id
+msgid "Partner"
+msgstr "Partner"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "Pay"
+msgstr "Paga"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "Post Entries"
+msgstr "Contabilizza registrazioni"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Request Approval"
+msgstr "Richiedi approvazione"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__request
+msgid "Requested"
+msgstr "Richiesta"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_config_settings__hr_trip_require_approval
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.res_config_settings_view_form
+msgid "Require Trip Approval"
+msgstr "Richiedi approvazione trasferta"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_user_id
+msgid "Responsible User"
+msgstr "Utente responsabile"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "Scan"
+msgstr "Scansiona"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_expense.py:0
+msgid ""
+"Some selected expenses are already linked to a trip. Please unselect them "
+"before creating trips."
+msgstr ""
+"Alcune spese selezionate sono già collegate a una trasferta. Deselezionarle "
+"prima di creare le trasferte."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_start_date
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__start_date
+msgid "Start Date"
+msgstr "Data inizio"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_state
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__state
+msgid "State"
+msgstr "Stato"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Status"
+msgstr "Stato"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Stato in base alle attività\n"
+"Scaduta: la data di scadenza è già trascorsa\n"
+"Oggi: la data attività è oggi\n"
+"Pianificata: attività future."
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "Submit"
+msgstr "Invia"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "The trip status can only be changed with the buttons on the trip."
+msgstr ""
+"Lo stato della trasferta può essere modificato solo con i pulsanti sulla "
+"trasferta."
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "This trip overlaps with other trips of the same employee:"
+msgstr ""
+"Questa trasferta si sovrappone ad altre trasferte dello stesso dipendente:"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Total"
+msgstr "Totale"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_id
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_expense_view_search_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Trip"
+msgstr "Trasferta"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "Trip '%(trip)s' is done and can no longer be deleted."
+msgstr "La trasferta '%(trip)s' è completata e non può più essere eliminata."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid ""
+"Trip '%(trip)s' is done and can no longer be modified. Use 'Add More "
+"Receipts' to reopen it."
+msgstr ""
+"La trasferta '%(trip)s' è completata e non può più essere modificata. Usare "
+"'Aggiungi altre ricevute' per riaprirla."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_expense.py:0
+msgid ""
+"Trip '%(trip)s' is done and its expenses can no longer be changed. Use 'Add "
+"More Receipts' on the trip to reopen it."
+msgstr ""
+"La trasferta '%(trip)s' è completata e le sue spese non possono più essere "
+"modificate. Usare 'Aggiungi altre ricevute' sulla trasferta per riaprirla."
+
+#. module: hr_expense_trip
+#: model:mail.activity.type,name:hr_expense_trip.mail_act_trip_approval
+msgid "Trip Approval"
+msgstr "Approvazione trasferta"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+#: model:mail.activity.type,summary:hr_expense_trip.mail_act_trip_approval
+msgid "Trip Approval Request"
+msgstr "Richiesta approvazione trasferta"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Trip Reason"
+msgstr "Motivo trasferta"
+
+#. module: hr_expense_trip
+#: model:ir.actions.report,name:hr_expense_trip.action_report_hr_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__report_attachment_id
+msgid "Trip Report"
+msgstr "Resoconto trasferta"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "Trip Report.pdf"
+msgstr "Resoconto trasferta.pdf"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.res_config_settings_view_form
+msgid ""
+"Trip requests must be approved by the manager before receipts can be "
+"collected."
+msgstr ""
+"Le richieste di trasferta devono essere approvate dal responsabile prima di "
+"poter raccogliere le ricevute."
+
+#. module: hr_expense_trip
+#: model:ir.actions.act_window,name:hr_expense_trip.action_hr_trip_to_process
+#: model:ir.ui.menu,name:hr_expense_trip.menu_hr_trip_to_process
+msgid "Trip to Process"
+msgstr "Trasferta da elaborare"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_list
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.res_config_settings_view_form
+msgid "Trips"
+msgstr "Trasferte"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Trips to Process"
+msgstr "Trasferte da elaborare"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo di attività di eccezione sul record."
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/list.xml:0
+msgid "Upload"
+msgstr "Carica"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__website_message_ids
+msgid "Website Messages"
+msgstr "Messaggi sito web"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__website_message_ids
+msgid "Website communication history"
+msgstr "Cronologia comunicazioni sito web"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__can_edit_trip_info
+msgid ""
+"Whether the current user may edit the trip information (name, dates, "
+"employee, partner) in the current state."
+msgstr ""
+"Indica se l'utente corrente può modificare le informazioni della trasferta "
+"(nome, date, dipendente, partner) nello stato attuale."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "You are not allowed to approve this trip."
+msgstr "Non sei autorizzato ad approvare questa trasferta."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "You cannot change the employee once expenses are linked to the trip."
+msgstr ""
+"Non puoi modificare il dipendente una volta che le spese sono collegate alla "
+"trasferta."
