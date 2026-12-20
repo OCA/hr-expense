@@ -1,0 +1,667 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_expense_trip
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Kiril Vangelovski <kiril@lambda-is.com>\n"
+"Language-Team: none\n"
+"Language: mk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n==1 || n%10==1 ? 0 : 1;\n"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "%s - Trip Report.pdf"
+msgstr "%s - Извештај за патен налог.pdf"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "<span class=\"o_stat_text\">Journal Entry</span>"
+msgstr "<span class=\"o_stat_text\">Книжење</span>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "<span invisible=\"code\">/</span>"
+msgstr "<span invisible=\"code\">/</span>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>Купувач:</strong>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>Employee:</strong>"
+msgstr "<strong>Вработен:</strong>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>End Date:</strong>"
+msgstr "<strong>Краен датум:</strong>"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "<strong>Start Date:</strong>"
+msgstr "<strong>Датум на почеток:</strong>"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_expense__trip_state
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__state
+msgid ""
+"A done trip becomes paid once all its journal entries are paid, and returns "
+"to done when one of them is no longer paid."
+msgstr ""
+"Завршениот патен налог станува платен кога сите негови книжења ќе бидат "
+"платени, и се враќа во завршен кога некое од нив повеќе не е платено."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_needaction
+msgid "Action Needed"
+msgstr "Потребна е акција"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_ids
+msgid "Activities"
+msgstr "Активности"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Декорација за исклучок на активност"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Планови за активности"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_state
+msgid "Activity State"
+msgstr "Состојба на активност"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Икона за тип на активност"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Add More Receipts"
+msgstr "Додај уште сметки"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Add a note to the trip..."
+msgstr "Додајте белешка за патниот налог..."
+
+#. module: hr_expense_trip
+#: model:ir.module.module,summary:base.module_hr_expense_trip
+msgid "Add trip management to HR Expenses"
+msgstr "Додава управување со патни налози во Трошоци"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_expense.py:0
+msgid "Add: Expenses"
+msgstr "Додај: Трошоци"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "All expenses must be in approved state to create a bill."
+msgstr "Сите трошоци мора да бидат одобрени за да се креира книжење."
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Approve"
+msgstr "Одобри"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_attachment_count
+msgid "Attachment Count"
+msgstr "Број на прилози"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__can_create_bill
+msgid "Can Create Bill"
+msgstr "Може да креира книжење"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__can_edit_trip_info
+msgid "Can Edit Trip Info"
+msgstr "Може да ги уредува податоците за патниот налог"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__code
+msgid "Code"
+msgstr "Шифра"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__receipts
+msgid "Collect Receipts"
+msgstr "Собирање сметки"
+
+#. module: hr_expense_trip
+#: model:ir.model,name:hr_expense_trip.model_res_company
+msgid "Company"
+msgstr "Компанија"
+
+#. module: hr_expense_trip
+#: model:ir.model,name:hr_expense_trip.model_res_config_settings
+msgid "Config Settings"
+msgstr "Поставки за конфигурација"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Create Journal Entry"
+msgstr "Креирај книжење"
+
+#. module: hr_expense_trip
+#. odoo-javascript
+#: code:addons/hr_expense_trip/static/src/views/trip_list_buttons.xml:0
+msgid "Create Trip"
+msgstr "Креирај патен налог"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__create_uid
+msgid "Created by"
+msgstr "Креирано од"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__create_date
+msgid "Created on"
+msgstr "Креирано на"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Date"
+msgstr "Датум"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Description"
+msgstr "Опис"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__display_name
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_company__display_name
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Име за прикажување"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__done
+msgid "Done"
+msgstr "Завршено"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__draft
+msgid "Draft"
+msgstr "Нацрт"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__employee_id
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Employee"
+msgstr "Вработен"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_end_date
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__end_date
+msgid "End Date"
+msgstr "Краен датум"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "End date (%(end)s) must not be before start date (%(start)s)."
+msgstr ""
+"Крајниот датум (%(end)s) не смее да биде пред датумот на почеток "
+"(%(start)s)."
+
+#. module: hr_expense_trip
+#: model:ir.model,name:hr_expense_trip.model_hr_expense
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__expense_ids
+msgid "Expense"
+msgstr "Трошок"
+
+#. module: hr_expense_trip
+#: model:ir.module.module,shortdesc:base.module_hr_expense_trip
+msgid "Expense Trip"
+msgstr "Патни налози"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Expenses"
+msgstr "Трошоци"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_follower_ids
+msgid "Followers"
+msgstr "Следбеници"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Следбеници (партнери)"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/res_company.py:0
+#: model:ir.model,name:hr_expense_trip.model_hr_trip
+msgid "HR Trip"
+msgstr "Патен налог"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__has_message
+msgid "Has Message"
+msgstr "Има порака"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__id
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__id
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_company__id
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_exception_icon
+msgid "Icon"
+msgstr "Икона"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Икона за означување на активност со исклучок."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Ако е штиклирано, новите пораки бараат ваше внимание."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_has_error
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Ако е штиклирано, некои пораки имаат грешка при испорака."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__note
+msgid ""
+"Internal note on the trip, printed below the expenses on the trip report."
+msgstr ""
+"Интерна белешка за патниот налог, испечатена под трошоците во извештајот за "
+"патниот налог."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_is_follower
+msgid "Is Follower"
+msgstr "Е следбеник"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "John Doe"
+msgstr "Петар Петровски"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__account_move_ids
+msgid "Journal Entries"
+msgstr "Книжења"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__write_uid
+msgid "Last Updated by"
+msgstr "Последно ажурирано од"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__write_date
+msgid "Last Updated on"
+msgstr "Последно ажурирано на"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Главен прилог"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Mark as Done"
+msgstr "Означи како завршено"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Икона од Material Symbols, на пр. checklist"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_has_error
+msgid "Message Delivery error"
+msgstr "Грешка при испорака на порака"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_ids
+msgid "Messages"
+msgstr "Пораки"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Mitchell Admin"
+msgstr "Mitchell Admin"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Краен рок на мојата активност"
+
+#. module: hr_expense_trip
+#: model:ir.actions.act_window,name:hr_expense_trip.action_hr_trip_my
+#: model:ir.ui.menu,name:hr_expense_trip.menu_hr_trip_my
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "My Trips"
+msgstr "Мои патни налози"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__name
+msgid "Name"
+msgstr "Име"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Краен рок на следната активност"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_summary
+msgid "Next Activity Summary"
+msgstr "Резиме на следната активност"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_type_id
+msgid "Next Activity Type"
+msgstr "Тип на следната активност"
+
+#. module: hr_expense_trip
+#: model_terms:ir.actions.act_window,help:hr_expense_trip.action_hr_trip_my
+msgid "No trips found. Let's create one!"
+msgstr "Не се пронајдени патни налози. Креирајте нов!"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__note
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Note"
+msgstr "Белешка"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Број на акции"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_has_error_counter
+msgid "Number of errors"
+msgstr "Број на грешки"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Број на пораки што бараат акција"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Број на пораки со грешка при испорака"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid ""
+"Only managers and administrators can edit trip information after approval."
+msgstr ""
+"По одобрувањето, само менаџерите и администраторите можат да ги уредуваат "
+"податоците за патниот налог."
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Open Trips"
+msgstr "Отворени патни налози"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__overlapping_trip_ids
+msgid "Other trips of the same employee that overlap this trip's period."
+msgstr ""
+"Други патни налози на истиот вработен што се преклопуваат со периодот на "
+"овој патен налог."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__overlapping_trip_ids
+msgid "Overlapping Trips"
+msgstr "Патни налози што се преклопуваат"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__paid
+msgid "Paid"
+msgstr "Платено"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__partner_id
+msgid "Partner"
+msgstr "Партнер"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Request Approval"
+msgstr "Побарај одобрување"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields.selection,name:hr_expense_trip.selection__hr_trip__state__request
+msgid "Requested"
+msgstr "Побарано"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_res_config_settings__hr_trip_require_approval
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.res_config_settings_view_form
+msgid "Require Trip Approval"
+msgstr "Задолжително одобрување на патни налози"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_user_id
+msgid "Responsible User"
+msgstr "Одговорен корисник"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Грешка при испорака на SMS"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_expense.py:0
+msgid ""
+"Some selected expenses are already linked to a trip. Please unselect them "
+"before creating trips."
+msgstr ""
+"Некои од избраните трошоци се веќе поврзани со патен налог. Отштиклирајте ги"
+" пред да креирате патни налози."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_start_date
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__start_date
+msgid "Start Date"
+msgstr "Датум на почеток"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_state
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__state
+msgid "State"
+msgstr "Состојба"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Status"
+msgstr "Статус"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Статус според активностите\n"
+"Задоцнето: крајниот рок е веќе поминат\n"
+"Денес: датумот на активноста е денес\n"
+"Планирано: идни активности."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "The trip status can only be changed with the buttons on the trip."
+msgstr ""
+"Статусот на патниот налог може да се менува само со копчињата на патниот "
+"налог."
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "This trip overlaps with other trips of the same employee:"
+msgstr ""
+"Овој патен налог се преклопува со други патни налози на истиот вработен:"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.report_hr_trip_document
+msgid "Total"
+msgstr "Вкупно"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_expense__trip_id
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_expense_view_search_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Trip"
+msgstr "Патен налог"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "Trip '%(trip)s' is done and can no longer be deleted."
+msgstr "Патниот налог '%(trip)s' е завршен и повеќе не може да се избрише."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid ""
+"Trip '%(trip)s' is done and can no longer be modified. Use 'Add More "
+"Receipts' to reopen it."
+msgstr ""
+"Патниот налог '%(trip)s' е завршен и повеќе не може да се менува. Користете "
+"'Додај уште сметки' за повторно да го отворите."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_expense.py:0
+msgid ""
+"Trip '%(trip)s' is done and its expenses can no longer be changed. Use 'Add "
+"More Receipts' on the trip to reopen it."
+msgstr ""
+"Патниот налог '%(trip)s' е завршен и неговите трошоци повеќе не може да се "
+"менуваат. Користете 'Додај уште сметки' на патниот налог за повторно да го "
+"отворите."
+
+#. module: hr_expense_trip
+#: model:mail.activity.type,name:hr_expense_trip.mail_act_trip_approval
+msgid "Trip Approval"
+msgstr "Одобрување на патен налог"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+#: model:mail.activity.type,summary:hr_expense_trip.mail_act_trip_approval
+msgid "Trip Approval Request"
+msgstr "Барање за одобрување на патен налог"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
+msgid "Trip Reason"
+msgstr "Причина за патниот налог"
+
+#. module: hr_expense_trip
+#: model:ir.actions.report,name:hr_expense_trip.action_report_hr_trip
+#: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__report_attachment_id
+msgid "Trip Report"
+msgstr "Извештај за патен налог"
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "Trip Report.pdf"
+msgstr "Извештај за патен налог.pdf"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.res_config_settings_view_form
+msgid ""
+"Trip requests must be approved by the manager before receipts can be "
+"collected."
+msgstr ""
+"Патните налози мора да ги одобри менаџерот пред да може да се собираат "
+"сметки."
+
+#. module: hr_expense_trip
+#: model:ir.actions.act_window,name:hr_expense_trip.action_hr_trip_to_process
+#: model:ir.ui.menu,name:hr_expense_trip.menu_hr_trip_to_process
+msgid "Trip to Process"
+msgstr "Патни налози за обработка"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_list
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.res_config_settings_view_form
+msgid "Trips"
+msgstr "Патни налози"
+
+#. module: hr_expense_trip
+#: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_search
+msgid "Trips to Process"
+msgstr "Патни налози за обработка"
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Тип на активноста за исклучок на записот."
+
+#. module: hr_expense_trip
+#: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__can_edit_trip_info
+msgid ""
+"Whether the current user may edit the trip information (name, dates, "
+"employee, partner) in the current state."
+msgstr ""
+"Дали тековниот корисник може да ги уредува податоците за патниот налог (име,"
+" датуми, вработен, партнер) во тековната состојба."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "You are not allowed to approve this trip."
+msgstr "Немате дозвола да го одобрите овој патен налог."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "You are not allowed to create the journal entries of this trip."
+msgstr "Немате дозвола да ги креирате книжењата на овој патен налог."
+
+#. module: hr_expense_trip
+#. odoo-python
+#: code:addons/hr_expense_trip/models/hr_trip.py:0
+msgid "You cannot change the employee once expenses are linked to the trip."
+msgstr ""
+"Не може да го промените вработениот откако трошоците се поврзани со патниот "
+"налог."
