@@ -42,7 +42,7 @@ describe("hr_expense_trip", () => {
         await contains(".o_date_item_cell:text(12)").click();
         await contains(".o_date_item_cell:text(14)").click();
         // Values that are not being edited are shown as buttons
-        expect("[data-field=start_date]").toHaveText("Mar 12, 12:00 AM");
+        expect("[data-field=start_date]").toHaveText("Mar 12, 00:00");
         expect("[data-field=end_date]").toHaveValue("03/14/2026 00:00:00");
     });
 
