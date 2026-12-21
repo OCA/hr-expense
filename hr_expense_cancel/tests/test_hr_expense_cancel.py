@@ -13,28 +13,25 @@ class TestHrExpenseCancel(TestExpenseCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # Create expense + sheet + approve
-        cls.expense = cls.create_expense(cls)
-        res = cls.expense.action_submit_expenses()
-        cls.expense_sheet = cls.env[res["res_model"]].browse(res["res_id"])
-        cls.expense_sheet.action_submit_sheet()
-        cls.expense_sheet.action_approve_expense_sheets()
+        cls.expense = cls.create_expenses({"payment_mode": "own_account"})
+        cls.expense.action_submit()
+        cls.expense.action_approve()
 
     def _get_payment_wizard(self):
-        res = self.expense_sheet.action_register_payment()
-        register_form = Form(self.env[res["res_model"]].with_context(**res["context"]))
+        action = self.expense.action_pay()
+        register_form = Form(
+            self.env[action["res_model"]].with_context(**action["context"])
+        )
         register_form.journal_id = self.company_data["default_journal_bank"]
-        register_form.amount = self.expense_sheet.total_amount
         return register_form.save()
 
     def test_action_cancel_posted(self):
-        self.expense_sheet.action_sheet_move_post()
-        self.assertFalse(len(self.expense_sheet.payment_ids), 1)
-        self.assertTrue(self.expense_sheet.account_move_ids)
-
-        self.expense_sheet.action_cancel()
-        self.assertFalse(self.expense_sheet.payment_ids)
-        self.assertFalse(self.expense_sheet.account_move_ids)
+        self.post_expenses_with_wizard(self.expense)
+        self.assertFalse(self.expense._get_cancel_payments())
+        self.assertTrue(self.expense.account_move_id)
+        self.expense.action_cancel()
+        self.assertFalse(self.expense._get_cancel_payments())
+        self.assertFalse(self.expense.account_move_id)
 
     def test_action_cancel_no_update_posted(self):
         journals = (
@@ -42,24 +39,40 @@ class TestHrExpenseCancel(TestExpenseCommon):
             | self.company_data["default_journal_purchase"]
         )
         journals.write({"restrict_mode_hash_table": True})
-        # with self.assertRaises(UserError):
-        #     self.test_action_cancel_company_account()
         with self.assertRaises(UserError):
             self.test_action_cancel_own_account()
+        with self.assertRaises(UserError):
             self.test_action_cancel_company_account()
 
     def test_action_cancel_company_account(self):
         self.expense.payment_mode = "company_account"
-        self.expense_sheet.journal_id = self.company_data["default_journal_bank"]
-        self.expense_sheet.action_sheet_move_post()
-        self.assertTrue(self.expense_sheet.account_move_ids)
-        self.expense_sheet.action_cancel()
-        self.assertFalse(self.expense_sheet.account_move_ids)
+        self.expense.payment_method_line_id = self.outbound_payment_method_line
+        self.post_expenses_with_wizard(self.expense)
+        self.assertTrue(self.expense.account_move_id)
+        self.expense.action_cancel()
+        self.assertFalse(self.expense.account_move_id)
 
     def test_action_cancel_own_account(self):
-        self.expense_sheet.action_sheet_move_post()
+        self.post_expenses_with_wizard(self.expense)
         payment_wizard = self._get_payment_wizard()
         payment_wizard.action_create_payments()
-        self.assertTrue(self.expense_sheet.payment_ids)
-        self.expense_sheet.action_cancel()  # assertFalse(payment.exist)
-        self.assertFalse(self.expense_sheet.payment_ids.state != "canceled")
+        payments = self.expense._get_cancel_payments()
+        self.assertTrue(payments)
+        self.expense.action_cancel()
+        self.assertEqual(payments.state, "canceled")
+
+    def test_action_cancel_batch(self):
+        expense = self.create_expenses(
+            {"payment_mode": "own_account", "total_amount_currency": 20.0}
+        )
+        expense.action_submit()
+        expense.action_approve()
+        expenses = self.expense | expense
+        self.post_expenses_with_wizard(expenses)
+        moves = expenses.account_move_id
+        self.assertTrue(moves)
+        expenses.action_cancel()
+        self.assertFalse(moves.exists())
+        self.assertFalse(expenses.account_move_id)
+        for expense in expenses:
+            self.assertEqual(expense.state, "submitted")

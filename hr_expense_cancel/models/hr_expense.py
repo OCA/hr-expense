@@ -2,65 +2,70 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import models
+from odoo.exceptions import AccessError, UserError
 
 
-class HrExpenseSheet(models.Model):
-    _inherit = "hr.expense.sheet"
+class HrExpense(models.Model):
+    _inherit = "hr.expense"
+
+    def _get_cancel_payments(self):
+        moves = self.account_move_id
+        return (moves.reconciled_payment_ids | moves.origin_payment_id).filtered(
+            lambda payment: payment.state != "canceled"
+        )
 
     def action_cancel(self):
-        for sheet in self:
-            account_moves = sheet.account_move_ids
-            sheet.account_move_ids = False
-            payments = sheet.payment_ids.filtered(lambda line: line.state != "cancel")
-            # case : cancel invoice from hr_expense
-            self._remove_reconcile_hr_invoice(account_moves)
-            # If the sheet is paid then remove payments
-            if sheet.state in ("done", "approve"):
-                if sheet.expense_line_ids[:1].payment_mode == "own_account":
-                    self._remove_move_reconcile(payments, account_moves)
-                payments.action_draft_cancel()
-            # Deleting the Journal entry if in the previous steps
-            # (if the expense sheet is paid and payment_mode == 'own_account')
-            # it has not been deleted
-            if account_moves.exists():
-                moves_to_cancel = account_moves.filtered(
-                    lambda move: move.state != "draft"
-                )
-                if moves_to_cancel:
-                    moves_to_cancel.button_cancel()
-                account_moves.with_context(force_delete=True).unlink()
-            sheet.state = "submit"
-
-    def _remove_reconcile_hr_invoice(self, account_moves):
-        """Cancel invoice made by hr_expense_invoice module automatically"""
-        exp_move_lines = self.env["account.move.line"].search(
-            [
-                (
-                    "full_reconcile_id",
-                    "in",
-                    account_moves.line_ids.full_reconcile_id.ids,
-                ),
-                ("move_id", "not in", account_moves.ids),
-            ]
+        if not self.env.user.has_group("account.group_account_manager"):
+            raise AccessError(
+                self.env._("Only accounting managers can cancel related operations.")
+            )
+        self.check_access("write")
+        if any(
+            expense.state not in ("posted", "in_payment", "paid") for expense in self
+        ):
+            raise UserError(self.env._("Only posted or paid expenses can be canceled."))
+        account_moves = self.account_move_id
+        if account_moves.sudo().expense_ids - self:
+            raise UserError(
+                self.env._("Select all expenses sharing the same journal entry.")
+            )
+        payments = self._get_cancel_payments()
+        payment_documents = payments.sudo().invoice_ids
+        payment_documents |= (
+            self.env["account.move"]
+            .sudo()
+            .search([("reconciled_payment_ids", "in", payments.ids)])
         )
-        # set state to cancel
-        if exp_move_lines:
-            moves = exp_move_lines.move_id
-            moves.button_draft()
-            moves.button_cancel()
+        if payment_documents - account_moves:
+            raise UserError(
+                self.env._(
+                    "Some payments are linked to other documents. "
+                    "Cancel those payments separately before canceling these expenses."
+                )
+            )
+        self._remove_move_reconcile(payments, account_moves)
+        payments.filtered(lambda payment: payment.state != "draft").action_draft()
+        payments.action_cancel()
+        account_moves = account_moves.exists()
+        account_moves.filtered(lambda move: move.state != "cancel").button_cancel()
+        account_moves.with_context(force_delete=True).unlink()
+        self.sudo().write(
+            {
+                "account_move_id": False,
+                "approval_state": "submitted",
+                "approval_date": False,
+            }
+        )
+        self.update_activities_and_mails()
 
     def _remove_move_reconcile(self, payments, account_moves):
-        """Delete only reconciliations made with the payments generated
-        by hr_expense module automatically"""
-        to_unreconcile_move_lines = self.env["account.move.line"].search(
-            [
-                (
-                    "full_reconcile_id",
-                    "in",
-                    account_moves.line_ids.full_reconcile_id.ids,
-                ),
-                ("move_id", "in", payments.move_id.ids),
-            ]
+        """Remove reconciliations between expense entries and their payments."""
+        payment_lines = payments.move_id.line_ids
+        expense_lines = account_moves.line_ids
+        reconciliations = (
+            expense_lines.matched_debit_ids | expense_lines.matched_credit_ids
+        ).filtered(
+            lambda partial: partial.debit_move_id in payment_lines
+            or partial.credit_move_id in payment_lines
         )
-        if to_unreconcile_move_lines:
-            to_unreconcile_move_lines.remove_move_reconcile()
+        reconciliations.unlink()

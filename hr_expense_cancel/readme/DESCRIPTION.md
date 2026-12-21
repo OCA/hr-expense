@@ -1,3 +1,4 @@
-This module allows you to cancel and correct expenses. It adds a cancel
-button on the expense sheet that undo reconciliations and delete
-payments and journal entries.
+This module allows accounting managers to cancel all related operations
+of posted or paid expenses, individually or in batch.
+Related payments are canceled, expense journal entries are deleted,
+and expenses return to the Submitted state.
