@@ -426,10 +426,3 @@ msgstr ""
 #: code:addons/hr_expense_advance_clearing/wizard/hr_expense_post_wizard.py:0
 msgid "You don't have the rights to create accounting entries."
 msgstr ""
-
-#. module: hr_expense_advance_clearing
-#. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/hr_employee.py:0
-#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
-msgid "id"
-msgstr ""
