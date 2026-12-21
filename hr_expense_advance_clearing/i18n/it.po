@@ -17,113 +17,101 @@ msgstr ""
 "X-Generator: Weblate 5.15.2\n"
 
 #. module: hr_expense_advance_clearing
-#. odoo-python
-#: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-msgid ""
-"\n"
-"Note: pending amount clearing is %(symbol)s%(amount)s"
-msgstr ""
-"\n"
-"Nota: valore liquidazione in attesa è %(symbol)s%(amount)s"
-
-#. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee__advance_count
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_base__advance_count
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_public__advance_count
 msgid "# of Advance"
 msgstr "N° di anticipo"
 
 #. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_employee.py:0
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_account_payment__advance_id
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_employee_public_view_form
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_sheet_view_search
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_search
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee__advance_ids
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__advance
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_employee_form
 msgid "Advance"
 msgstr "Anticipo"
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_sheet_view_search
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "Advance %(advance)s has no remaining amount to clear."
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_search
 msgid "Advance (not cleared)"
 msgstr "Anticipo (non liquidato)"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_hr_expense_sheet_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
 msgid "Advance Clearing"
 msgstr "Liquidazione anticipo"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_residual
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "Advance Clearing: %(advance)s"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__advance_residual
 msgid "Advance Remaining"
 msgstr "Residuo anticipo"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/hr_employee_base.py:0
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee__advance_sheet_ids
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_base__advance_sheet_ids
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee_public__advance_sheet_ids
-msgid "Advance Sheet"
-msgstr "Foglio anticipo"
-
-#. module: hr_expense_advance_clearing
-#. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-msgid "Advance clearing must not contain any advance expense line"
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "Advance clearing and normal expenses must be posted separately."
 msgstr ""
-"La liquidazione anticipo non deve contenere nessuna riga anticipo spesa"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-msgid "Advance must contain only advance expense line"
-msgstr "L'anticipo deve contenere solo una riga anticipo spesa"
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "Allow Reconciliation must be enabled on the employee advance account."
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-msgid "Advance: %(name)s has no amount to clear"
-msgstr "Anticipo: %(name)s non ha alcun importo da saldare"
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__amount_to_pay
+msgid "Amount to Pay"
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_my_hr_advance_sheet
-#: model:ir.ui.menu,name:hr_expense_advance_clearing.menu_my_hr_advance_sheet
-msgid "Advances"
-msgstr "Anticipi"
-
-#. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_residual
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__clearing_residual
 msgid "Amount to clear"
 msgstr "Valore da liquidare"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_residual
-msgid "Amount to clear of this expense sheet in company currency"
-msgstr "Valore da liquidare di questo foglio spese nella valuta dell'azienda"
+#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__clearing_residual
+msgid "Amount to clear of this advance in company currency"
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model,name:hr_expense_advance_clearing.model_hr_employee_base
-msgid "Basic Employee"
-msgstr "Dipendente base"
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "An expense cannot be both an advance and an advance clearing."
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_id
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_hr_expense_sheet_form
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__advance_id
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
 msgid "Clear Advance"
 msgstr "Liquida anticipo"
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_sheet_view_search
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__clearing_ids
 msgid "Clearing"
 msgstr "Liquidazione"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_count
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__clearing_count
 msgid "Clearing Count"
 msgstr "Conteggio liquidazione"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_journal_id
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_post_wizard__clearing_journal_id
 msgid "Clearing Journal"
 msgstr "Registro compensazione"
 
@@ -133,18 +121,7 @@ msgid "Clearing Product"
 msgstr "Prodotto liquidazione"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_sheet_ids
-msgid "Clearing Sheet"
-msgstr "Foglio liquidazione"
-
-#. module: hr_expense_advance_clearing
-#. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-msgid "Clearing Sheets"
-msgstr "Fogli liquidazioni"
-
-#. module: hr_expense_advance_clearing
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_hr_expense_sheet_form
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
 msgid "Clearings"
 msgstr "Liquidazioni"
 
@@ -160,15 +137,13 @@ msgstr "Impostazioni configurazione"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_employee__advance_count
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_employee_base__advance_count
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_employee_public__advance_count
-msgid "Count advance sheet in expense report"
-msgstr "Conteggio foglio anticipo nella nota spese"
+msgid "Count advances"
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_hr_expense_sheet_advance_clearing
-msgid "Create a new expense report"
-msgstr "Crea una nuova nota spese"
+#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_clearing
+msgid "Create an expense and select the advance to clear."
+msgstr ""
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_res_company__clearing_journal_id
@@ -196,11 +171,31 @@ msgstr ""
 "della scrittura contabile di compensazione anticipata."
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__advance
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__advance
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_account_payment__display_name
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_post_wizard__display_name
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_res_company__display_name
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model:ir.model,name:hr_expense_advance_clearing.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
 #: model:product.template,name:hr_expense_advance_clearing.product_emp_advance_product_template
 msgid "Employee Advance"
 msgstr "Anticipo dipendente"
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "Employee advance product has no advance account."
+msgstr ""
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
@@ -234,80 +229,84 @@ msgstr "Anticipo dipendente, il prodotto selezionato non è valido"
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_hr_expense
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_search
 msgid "Expense"
 msgstr "Spesa"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model,name:hr_expense_advance_clearing.model_hr_expense_sheet
-msgid "Expense Report"
-msgstr "Nota spese"
-
-#. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__av_line_id
-msgid "Expense created from this advance expense line"
-msgstr "Spesa creata da questa riga anticipo spesa"
-
-#. module: hr_expense_advance_clearing
-#: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_my_hr_expense_sheet
-#: model:ir.ui.menu,name:hr_expense_advance_clearing.menu_my_hr_expense_sheet
-msgid "Expenses"
-msgstr "Spese"
-
-#. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__amount_payable
-msgid "Final regiter payment amount even after advance clearing"
+#: model:ir.model,name:hr_expense_advance_clearing.model_hr_expense_post_wizard
+msgid "Expense Posting Wizard"
 msgstr ""
-"Registrazione finale importo pagamento anche dopo la liquidazione anticipata"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model,name:hr_expense_advance_clearing.model_account_move
-msgid "Journal Entry"
-msgstr "Registrazione contabile"
-
-#. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_journal_id
-msgid "Miscellaneous journal used to post the clearing journal entry."
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_account_payment__id
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_account_payment_register__id
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__id
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_post_wizard__id
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_res_company__id
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_res_config_settings__id
+msgid "ID"
 msgstr ""
-"Registro misto utilizzato per registrare la scrittura contabile di "
-"compensazione."
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_advance_sheet
-msgid "No advance report found. Let's create one!"
-msgstr "Nessuna nota spese trovata. Crearne una!"
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_post_wizard__is_advance_clearing
+msgid "Is Advance Clearing"
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_expense_sheet
-msgid "No expense report found. Let's create one!"
-msgstr "Nessuna nota spese trovata. Crearne una!"
+#: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_my_advance
+#: model:ir.ui.menu,name:hr_expense_advance_clearing.menu_my_advance
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_search
+msgid "My Advances"
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_advance_sheet
+#: model:ir.actions.act_window,name:hr_expense_advance_clearing.action_my_clearing
+#: model:ir.ui.menu,name:hr_expense_advance_clearing.menu_my_clearing
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_search
+msgid "My Clearings"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/wizard/hr_expense_post_wizard.py:0
+msgid "New advance clearing entries"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_advance
+msgid "No advance found. Let's create one!"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_clearing
+msgid "No clearing found. Let's create one!"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
+msgid "No employee advance was found to return."
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "No work contact found for employee %(employee)s."
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_advance
 msgid ""
-"Once you have created your advance, submit it to your manager who will "
-"validate it."
+"Once you have created your advance, submit it to your manager\n"
+"                who will validate it."
 msgstr ""
-"Una volta creato l'anticipo, inviarlo al proprio responsabile che lo "
-"validerà."
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_hr_expense_sheet_advance_clearing
-msgid ""
-"Once you have created your expense, submit it to your manager who will\n"
-"                validate it."
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "Only a paid employee advance can be returned."
 msgstr ""
-"Una volta calcolata le spesa, inviarla al proprio responsabile che\n"
-"                la validerà."
-
-#. module: hr_expense_advance_clearing
-#: model_terms:ir.actions.act_window,help:hr_expense_advance_clearing.action_my_hr_expense_sheet
-msgid ""
-"Once you have created your expense, submit it to your manager who will "
-"validate it."
-msgstr ""
-"Una volta creata la spesa, inviarla al proprio responsabile per la "
-"validazione."
 
 #. module: hr_expense_advance_clearing
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
@@ -327,18 +326,14 @@ msgstr ""
 
 #. module: hr_expense_advance_clearing
 #: model:ir.model,name:hr_expense_advance_clearing.model_account_payment_register
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
 msgid "Pay"
 msgstr "Paga"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__amount_payable
-msgid "Payable Amount"
-msgstr "Valore pagabile"
-
-#. module: hr_expense_advance_clearing
 #. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/hr_expense_sheet.py:0
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__payment_return_ids
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__payment_return_ids
 msgid "Payment Return"
 msgstr "Rimborso pagamento"
 
@@ -348,67 +343,216 @@ msgid "Payments"
 msgstr "Pagamenti"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__av_line_id
-msgid "Ref: Advance"
-msgstr "Rif: anticipo"
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/wizard/hr_expense_post_wizard.py:0
+msgid "Please configure a Default Clearing Journal in the Expense settings."
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_residual
-msgid "Remaining amount to clear the selected advance sheet"
-msgstr "Valore residuo per liquidare il foglio anticipo selezionato"
+#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__advance_residual
+msgid "Remaining amount of the selected advance."
+msgstr ""
 
 #. module: hr_expense_advance_clearing
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_hr_expense_sheet_form
+#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__amount_to_pay
+msgid "Remaining amount to pay when the clearing exceeds the advance."
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
+msgid "Remaining to Clear"
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
 msgid "Return"
 msgstr "Rimborso"
 
 #. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.hr_expense_view_form
 #: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_account_payment_search
-#: model_terms:ir.ui.view,arch_db:hr_expense_advance_clearing.view_hr_expense_sheet_form
 msgid "Return Advance"
 msgstr "Rimborso anticipo"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense_sheet__return_count
+#: model:ir.model.fields,field_description:hr_expense_advance_clearing.field_hr_expense__return_count
 msgid "Return Count"
 msgstr "Conteggio rimborsi"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__clearing_sheet_ids
+#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__clearing_ids
 msgid "Show reference clearing on advance"
 msgstr "Visualizza riferimento liquidazione sull'anticipo"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__payment_return_ids
+#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__payment_return_ids
 msgid "Show reference return advance on advance"
 msgstr "Visualizza riferimento anticipo rimborso nell'anticipo"
 
 #. module: hr_expense_advance_clearing
-#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense_sheet__advance_sheet_id
+#: model:ir.model.fields,help:hr_expense_advance_clearing.field_hr_expense__advance_id
 msgid "Show remaining advance of this employee"
 msgstr "Visualizza residuo anticipo di questo dipendente"
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
-#: code:addons/hr_expense_advance_clearing/models/account_move.py:0
-msgid ""
-"This operation is not allowed as some advance amount was already cleared/"
-"returned.\n"
-"Please cancel those documents first."
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "The clearing journal and expense must belong to the same company."
 msgstr ""
-"Questa operazione non è consentita perché una parte del valore anticipato è "
-"già stato liquidato/reso.\n"
-"Cancellare quella lista documenti."
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/wizard/hr_expense_post_wizard.py:0
+msgid "The clearing journal can only be used for advance clearing expenses."
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "The clearing journal must be a Miscellaneous journal."
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "There is no remaining advance amount to return."
+msgstr ""
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/models/hr_expense.py:0
+msgid "There is no remaining amount to pay for this clearing."
+msgstr ""
 
 #. module: hr_expense_advance_clearing
 #. odoo-python
 #: code:addons/hr_expense_advance_clearing/wizard/account_payment_register.py:0
-msgid ""
-"You cannot return advance more than actual remaining (%(symbol)s%(amount)s)%"
-"(more_info)s"
+msgid "You cannot return more than the remaining advance (%(amount)s)."
 msgstr ""
-"Non è possibile restituire un anticipo superiore al rimanente effettivo (%"
-"(symbol)s%(amount)s)%(more_info)s"
+
+#. module: hr_expense_advance_clearing
+#. odoo-python
+#: code:addons/hr_expense_advance_clearing/wizard/hr_expense_post_wizard.py:0
+msgid "You don't have the rights to create accounting entries."
+msgstr ""
+
+#~ msgid ""
+#~ "\n"
+#~ "Note: pending amount clearing is %(symbol)s%(amount)s"
+#~ msgstr ""
+#~ "\n"
+#~ "Nota: valore liquidazione in attesa è %(symbol)s%(amount)s"
+
+#~ msgid "Advance Sheet"
+#~ msgstr "Foglio anticipo"
+
+#~ msgid "Advance clearing must not contain any advance expense line"
+#~ msgstr ""
+#~ "La liquidazione anticipo non deve contenere nessuna riga anticipo spesa"
+
+#~ msgid "Advance must contain only advance expense line"
+#~ msgstr "L'anticipo deve contenere solo una riga anticipo spesa"
+
+#~ msgid "Advance: %(name)s has no amount to clear"
+#~ msgstr "Anticipo: %(name)s non ha alcun importo da saldare"
+
+#~ msgid "Advances"
+#~ msgstr "Anticipi"
+
+#~ msgid "Amount to clear of this expense sheet in company currency"
+#~ msgstr ""
+#~ "Valore da liquidare di questo foglio spese nella valuta dell'azienda"
+
+#~ msgid "Basic Employee"
+#~ msgstr "Dipendente base"
+
+#~ msgid "Clearing Sheet"
+#~ msgstr "Foglio liquidazione"
+
+#~ msgid "Clearing Sheets"
+#~ msgstr "Fogli liquidazioni"
+
+#~ msgid "Count advance sheet in expense report"
+#~ msgstr "Conteggio foglio anticipo nella nota spese"
+
+#~ msgid "Create a new expense report"
+#~ msgstr "Crea una nuova nota spese"
+
+#~ msgid "Expense Report"
+#~ msgstr "Nota spese"
+
+#~ msgid "Expense created from this advance expense line"
+#~ msgstr "Spesa creata da questa riga anticipo spesa"
+
+#~ msgid "Expenses"
+#~ msgstr "Spese"
+
+#~ msgid "Final regiter payment amount even after advance clearing"
+#~ msgstr ""
+#~ "Registrazione finale importo pagamento anche dopo la liquidazione "
+#~ "anticipata"
+
+#~ msgid "Journal Entry"
+#~ msgstr "Registrazione contabile"
+
+#~ msgid "Miscellaneous journal used to post the clearing journal entry."
+#~ msgstr ""
+#~ "Registro misto utilizzato per registrare la scrittura contabile di "
+#~ "compensazione."
+
+#~ msgid "No advance report found. Let's create one!"
+#~ msgstr "Nessuna nota spese trovata. Crearne una!"
+
+#~ msgid "No expense report found. Let's create one!"
+#~ msgstr "Nessuna nota spese trovata. Crearne una!"
+
+#~ msgid ""
+#~ "Once you have created your advance, submit it to your manager who will "
+#~ "validate it."
+#~ msgstr ""
+#~ "Una volta creato l'anticipo, inviarlo al proprio responsabile che lo "
+#~ "validerà."
+
+#~ msgid ""
+#~ "Once you have created your expense, submit it to your manager who will\n"
+#~ "                validate it."
+#~ msgstr ""
+#~ "Una volta calcolata le spesa, inviarla al proprio responsabile che\n"
+#~ "                la validerà."
+
+#~ msgid ""
+#~ "Once you have created your expense, submit it to your manager who will "
+#~ "validate it."
+#~ msgstr ""
+#~ "Una volta creata la spesa, inviarla al proprio responsabile per la "
+#~ "validazione."
+
+#~ msgid "Payable Amount"
+#~ msgstr "Valore pagabile"
+
+#~ msgid "Ref: Advance"
+#~ msgstr "Rif: anticipo"
+
+#~ msgid "Remaining amount to clear the selected advance sheet"
+#~ msgstr "Valore residuo per liquidare il foglio anticipo selezionato"
+
+#~ msgid ""
+#~ "This operation is not allowed as some advance amount was already cleared/"
+#~ "returned.\n"
+#~ "Please cancel those documents first."
+#~ msgstr ""
+#~ "Questa operazione non è consentita perché una parte del valore anticipato "
+#~ "è già stato liquidato/reso.\n"
+#~ "Cancellare quella lista documenti."
+
+#~ msgid ""
+#~ "You cannot return advance more than actual remaining (%(symbol)s%"
+#~ "(amount)s)%(more_info)s"
+#~ msgstr ""
+#~ "Non è possibile restituire un anticipo superiore al rimanente effettivo (%"
+#~ "(symbol)s%(amount)s)%(more_info)s"
 
 #, python-format
 #~ msgid ""
