@@ -88,6 +88,12 @@ class HrExpense(models.Model):
         sheets._do_refuse(reason)
         return res
 
+    def _do_approve(self):
+        res = super()._do_approve()
+        sheets = self.sheet_id
+        sheets._do_approve()
+        return res
+
     def write(self, vals):
         expense_to_previous_sheet = {}
         if "sheet_id" in vals:

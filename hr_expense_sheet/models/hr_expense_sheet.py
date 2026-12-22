@@ -753,10 +753,14 @@ class HrExpenseSheet(models.Model):
 
     def action_approve(self):
         sheets = self.filtered(lambda x: x.state == "submitted")
-        res = sheets.expense_line_ids.action_approve()
-        if res:
-            return res  # duplicate wizard
-        for sheet in sheets:
+        # Without access to the company of a report, its expense_line_ids is empty and
+        # nothing would be approved: raise instead of ending silently.
+        sheets.check_access("write")
+        return sheets.expense_line_ids.action_approve()
+
+    def _do_approve(self):
+        sheets_to_approve = self.filtered(lambda s: s.state == "approved")
+        for sheet in sheets_to_approve:
             sheet.write(
                 {
                     "approval_state": "approved",
@@ -764,7 +768,7 @@ class HrExpenseSheet(models.Model):
                     "approval_date": fields.Date.context_today(sheet),
                 }
             )
-        sheets.sudo().activity_update()
+        sheets_to_approve.sudo().activity_update()
 
     def action_refuse(self):
         return self.expense_line_ids.action_refuse()
