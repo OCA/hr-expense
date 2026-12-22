@@ -929,3 +929,28 @@ class TestHrExpenseSheetMisc(TestHrExpenseSheetCommon):
         sheet.action_submit()
         self.assertEqual(sheet.manager_id, manager)
         self.assertEqual(sheet.activity_ids.user_id, manager)
+
+    def test_approve_report_with_duplicate_expenses(self):
+        sheet = self.create_expense_report()
+        expense = self.create_expenses({"total_amount_currency": 20.0})
+        sheet.expense_line_ids |= expense
+        duplicate = self.create_expenses()
+        duplicate.action_submit()
+        sheet.action_submit()
+        action = sheet.action_approve()
+        self.assertEqual(action["res_model"], "hr.expense.approve.duplicate")
+        wizard = (
+            self.env[action["res_model"]].with_context(**action["context"]).create({})
+        )
+        self.assertRecordValues(
+            sheet.expense_line_ids,
+            [{"state": "submitted"}, {"state": "submitted"}],
+        )
+        wizard.action_approve()
+        self.assertRecordValues(
+            sheet.expense_line_ids,
+            [{"state": "approved"}, {"state": "approved"}],
+        )
+        self.assertEqual(sheet.state, "approved")
+        self.assertEqual(sheet.approval_state, "approved")
+        self.assertTrue(sheet.approval_date)

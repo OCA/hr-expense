@@ -734,10 +734,18 @@ class HrExpenseSheet(models.Model):
 
     def action_approve(self):
         sheets = self.filtered(lambda x: x.state == "submitted")
-        res = sheets.expense_line_ids.action_approve()
-        if res:
-            return res  # duplicate wizard
-        for sheet in sheets:
+        return sheets.expense_line_ids.action_approve()
+
+    def _do_approve(self):
+        expenses_to_approve = self.expense_line_ids.filtered(
+            lambda s: s.state in {"submitted", "draft"}
+        )
+        if expenses_to_approve:
+            # If there are expenses pending approval, we call the method to approve
+            # them and ensure that none remain unapproved due to any duplicates.
+            return expenses_to_approve.action_approve()
+        sheets_to_approve = self.filtered(lambda s: s.state == "approved")
+        for sheet in sheets_to_approve:
             sheet.write(
                 {
                     "approval_state": "approved",
@@ -745,7 +753,7 @@ class HrExpenseSheet(models.Model):
                     "approval_date": fields.Date.context_today(sheet),
                 }
             )
-        sheets.sudo().activity_update()
+        sheets_to_approve.sudo().activity_update()
 
     def action_refuse(self):
         expenses = self.expense_line_ids
