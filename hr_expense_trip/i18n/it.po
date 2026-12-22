@@ -6,14 +6,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"Language: it\n"
-"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_expense_trip
@@ -117,12 +117,6 @@ msgid "Approve"
 msgstr "Approva"
 
 #. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Approve Report"
-msgstr "Approva nota spese"
-
-#. module: hr_expense_trip
 #: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_attachment_count
 msgid "Attachment Count"
 msgstr "Conteggio allegati"
@@ -172,12 +166,6 @@ msgstr "Impostazioni di configurazione"
 #: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
 msgid "Create Journal Entry"
 msgstr "Crea registrazione contabile"
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Create Report"
-msgstr "Crea nota spese"
 
 #. module: hr_expense_trip
 #. odoo-javascript
@@ -393,12 +381,6 @@ msgid "Name"
 msgstr "Nome"
 
 #. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "New"
-msgstr "Nuovo"
-
-#. module: hr_expense_trip
 #: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Scadenza prossima attività"
@@ -481,18 +463,6 @@ msgid "Partner"
 msgstr "Partner"
 
 #. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Pay"
-msgstr "Paga"
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Post Entries"
-msgstr "Contabilizza registrazioni"
-
-#. module: hr_expense_trip
 #: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
 msgid "Request Approval"
 msgstr "Richiedi approvazione"
@@ -512,12 +482,6 @@ msgstr "Richiedi approvazione trasferta"
 #: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_user_id
 msgid "Responsible User"
 msgstr "Utente responsabile"
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Scan"
-msgstr "Scansiona"
 
 #. module: hr_expense_trip
 #. odoo-python
@@ -558,12 +522,6 @@ msgstr ""
 "Scaduta: la data di scadenza è già trascorsa\n"
 "Oggi: la data attività è oggi\n"
 "Pianificata: attività future."
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Submit"
-msgstr "Invia"
 
 #. module: hr_expense_trip
 #. odoo-python
@@ -680,12 +638,6 @@ msgid "Type of the exception activity on record."
 msgstr "Tipo di attività di eccezione sul record."
 
 #. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Upload"
-msgstr "Carica"
-
-#. module: hr_expense_trip
 #: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__website_message_ids
 msgid "Website Messages"
 msgstr "Messaggi sito web"
@@ -717,3 +669,27 @@ msgid "You cannot change the employee once expenses are linked to the trip."
 msgstr ""
 "Non puoi modificare il dipendente una volta che le spese sono collegate alla "
 "trasferta."
+
+#~ msgid "Approve Report"
+#~ msgstr "Approva nota spese"
+
+#~ msgid "Create Report"
+#~ msgstr "Crea nota spese"
+
+#~ msgid "New"
+#~ msgstr "Nuovo"
+
+#~ msgid "Pay"
+#~ msgstr "Paga"
+
+#~ msgid "Post Entries"
+#~ msgstr "Contabilizza registrazioni"
+
+#~ msgid "Scan"
+#~ msgstr "Scansiona"
+
+#~ msgid "Submit"
+#~ msgstr "Invia"
+
+#~ msgid "Upload"
+#~ msgstr "Carica"
