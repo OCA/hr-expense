@@ -110,12 +110,6 @@ msgid "Approve"
 msgstr ""
 
 #. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Approve Report"
-msgstr ""
-
-#. module: hr_expense_trip
 #: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -161,12 +155,6 @@ msgstr ""
 #. module: hr_expense_trip
 #: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
 msgid "Create Journal Entry"
-msgstr ""
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Create Report"
 msgstr ""
 
 #. module: hr_expense_trip
@@ -379,12 +367,6 @@ msgid "Name"
 msgstr ""
 
 #. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "New"
-msgstr ""
-
-#. module: hr_expense_trip
 #: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
@@ -463,18 +445,6 @@ msgid "Partner"
 msgstr ""
 
 #. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Pay"
-msgstr ""
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Post Entries"
-msgstr ""
-
-#. module: hr_expense_trip
 #: model_terms:ir.ui.view,arch_db:hr_expense_trip.hr_trip_view_form
 msgid "Request Approval"
 msgstr ""
@@ -493,12 +463,6 @@ msgstr ""
 #. module: hr_expense_trip
 #: model:ir.model.fields,field_description:hr_expense_trip.field_hr_trip__activity_user_id
 msgid "Responsible User"
-msgstr ""
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Scan"
 msgstr ""
 
 #. module: hr_expense_trip
@@ -533,12 +497,6 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr ""
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Submit"
 msgstr ""
 
 #. module: hr_expense_trip
@@ -644,12 +602,6 @@ msgstr ""
 #. module: hr_expense_trip
 #: model:ir.model.fields,help:hr_expense_trip.field_hr_trip__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
-
-#. module: hr_expense_trip
-#. odoo-javascript
-#: code:addons/hr_expense_trip/static/src/views/list.xml:0
-msgid "Upload"
 msgstr ""
 
 #. module: hr_expense_trip
