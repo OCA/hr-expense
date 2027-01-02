@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+ir_rule_hr_expense_sheet_manager,Manager Expense Sheet,hr.expense.sheet,account.group_account_user,crud,
+ir_rule_hr_expense_sheet_manager_1,Manager Expense Sheet,hr.expense.sheet,hr_expense.group_hr_expense_user,crud,
+ir_rule_hr_expense_sheet_approver,Approver Expense Sheet,hr.expense.sheet,hr_expense.group_hr_expense_team_approver,crud,"['|', '|', '|', '|',
+            ('employee_id.user_id', '=', user.id),
+            ('employee_id.department_id.manager_id.user_id', '=', user.id),
+            ('employee_id.parent_id.user_id', '=', user.id),
+            ('employee_id.expense_manager_id', '=', user.id),
+            ('manager_id', '=', user.id)]"
+ir_rule_hr_expense_sheet_employee,Employee Expense Sheet,hr.expense.sheet,base.group_user,crud,"[('employee_id.user_id', '=', user.id), ('state', '=', 'draft')]"
+ir_rule_hr_expense_sheet_employee_not_draft,Employee can't modify expense sheet that is not in draft state,hr.expense.sheet,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('state', '!=', 'draft')]"
+hr_expense_report_comp_rule,Expense Report multi company rule,hr.expense.sheet,,crud,"[('company_id', 'in', company_ids)]"
